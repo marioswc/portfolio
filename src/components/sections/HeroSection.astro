@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import defaultAvatar from "@/assets/images/mariospp.jpg";
+import PrimaryButton from "@/components/ui/PrimaryButton.astro";
+import SecondaryButton from "@/components/ui/SecondaryButton.astro";
+
+interface Props {
+  id?: string;
+  greeting?: string;
+  headline?: string;
+  description?: string;
+  statusText?: string;
+  avatar?: ImageMetadata;
+  avatarAlt?: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const {
+  id = "home",
+  greeting = "Hey, I'm Mario.",
+  headline = "I build reliable software.",
+  description = "Full-stack developer focused on backend systems, clean interfaces, and scalable applications.",
+  statusText = "Open to opportunities",
+  avatar = defaultAvatar,
+  avatarAlt = "Mario Mendoza",
+  primaryCta = { label: "View Projects", href: "#projects" },
+  secondaryCta = { label: "Get in Touch", href: "#contact" },
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class="scroll-mt-20 flex flex-col-reverse items-center justify-between gap-10 py-14 sm:py-20 md:flex-row"
+>
+  <div class="min-w-0 max-w-xl">
+    <h1 class="font-display text-3xl font-bold tracking-tight text-text sm:text-5xl sm:leading-[1.12]">
+      {greeting}
+      <br />
+      {headline}
+    </h1>
+    <p class="mt-4 max-w-md text-base leading-relaxed text-muted">
+      {description}
+    </p>
+    <div class="mt-6 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+      <PrimaryButton href={primaryCta.href}>{primaryCta.label}</PrimaryButton>
+      <SecondaryButton href={secondaryCta.href}>{secondaryCta.label}</SecondaryButton>
+    </div>
+  </div>
+
+  <!-- Avatar & availability -->
+  <div class="flex shrink-0 flex-col items-start gap-3 md:items-center">
+    <div class="h-40 w-40 overflow-hidden rounded-full border border-border bg-bg-header sm:h-44 sm:w-44">
+      <Image
+        src={avatar}
+        alt={avatarAlt}
+        width={352}
+        height={352}
+        priority
+        class="h-full w-full object-cover"
+      />
+    </div>
+    <div
+      class="inline-flex items-center gap-2 rounded-full border border-border bg-bg-header px-3 py-1 text-xs font-medium text-muted"
+    >
+      <span class="relative flex h-2 w-2" aria-hidden="true">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-status opacity-75"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-status"></span>
+      </span>
+      {statusText}
+    </div>
+  </div>
+</section>
