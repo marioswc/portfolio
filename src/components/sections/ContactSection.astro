@@ -1,0 +1,75 @@
+---
+import GitHubIcon from "@/assets/icons/GitHub.svg";
+import LinkedInIcon from "@/assets/icons/linkedin.svg";
+import PrimaryButton from "@/components/ui/PrimaryButton.astro";
+
+interface Props {
+  id?: string;
+  title?: string;
+  headlineTop?: string;
+  headlineBottom?: string;
+  email?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
+}
+
+const {
+  id = "contact",
+  title = "Contact",
+  headlineTop = "Let's build",
+  headlineBottom = "something useful.",
+  email = "mario.mendozac@icloud.com",
+  githubUrl = "https://github.com/marioswc",
+  linkedinUrl = "https://www.linkedin.com/in/marioswc/",
+} = Astro.props;
+---
+
+<section id={id} aria-labelledby="contact-heading" class="scroll-mt-20">
+  <h2 id="contact-heading" class="mb-4 font-display text-base font-semibold text-text">
+    {title}
+  </h2>
+  <p class="font-display text-2xl font-bold leading-snug tracking-tight text-text">
+    {headlineTop}
+    <br />
+    {headlineBottom}
+  </p>
+
+  <PrimaryButton href={`mailto:${email}`} fullWidth class="mt-5">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="h-4 w-4"
+      aria-hidden="true"
+    >
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </svg>
+    <span>Contact</span>
+  </PrimaryButton>
+
+  <div class="mt-4 flex items-center justify-evenly gap-4 text-sm">
+    <a
+      href={githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 text-text transition-opacity hover:opacity-70"
+    >
+      <GitHubIcon class="h-4 w-4" aria-hidden="true" />
+      <span>GitHub</span>
+    </a>
+    <a
+      href={linkedinUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 text-text transition-opacity hover:opacity-70"
+    >
+      <LinkedInIcon class="h-4 w-4" aria-hidden="true" />
+      <span>LinkedIn</span>
+    </a>
+  </div>
+</section>
