@@ -1,0 +1,39 @@
+---
+interface Props {
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  target?: string;
+  rel?: string;
+  fullWidth?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  type = "button",
+  target,
+  rel = target === "_blank" ? "noopener noreferrer" : undefined,
+  fullWidth = false,
+  class: className = "",
+} = Astro.props;
+
+const classes = [
+  "inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-bg px-4 py-2.5 text-sm font-medium text-text transition-colors hover:bg-bg-header",
+  fullWidth && "w-full",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+{
+  href ? (
+    <a href={href} target={target} rel={rel} class={classes}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes}>
+      <slot />
+    </button>
+  )
+}
