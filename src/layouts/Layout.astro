@@ -1,5 +1,6 @@
 ---
-import "../styles/global.css";
+import "@/styles/global.css";
+import { Font } from "astro:assets";
 ---
 
 <!doctype html>
@@ -8,7 +9,8 @@ import "../styles/global.css";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <Font cssVariable="--font-sora" preload />
+    <Font cssVariable="--font-roboto" preload />
     <title>@marioswc portfolio</title>
   </head>
   <body>
