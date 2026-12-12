@@ -1,10 +1,7 @@
 ---
-import JavaScriptIcon from "@/assets/icons/javascript.svg";
-import TypeScriptIcon from "@/assets/icons/typescript.svg";
-import PostgreSQLIcon from "@/assets/icons/postgresql.svg";
-import GitIcon from "@/assets/icons/git.svg";
-
+import techStack from "@/data/stack.json";
 import projects from "@/data/project.json";
+import experience from "@/data/experience.json";
 
 import HeroSection from "@/components/sections/HeroSection.astro";
 import TechStackSection from "@/components/sections/TechStackSection.astro";
@@ -12,17 +9,6 @@ import ProjectsSection from "@/components/sections/ProjectsSection.astro";
 import AboutSection from "@/components/sections/AboutSection.astro";
 import ExperienceSection from "@/components/sections/ExperienceSection.astro";
 import ContactSection from "@/components/sections/ContactSection.astro";
-
-const techStack = [
-  { name: "JavaScript", Icon: JavaScriptIcon },
-  { name: "TypeScript", Icon: TypeScriptIcon },
-  { name: "PostgreSQL", Icon: PostgreSQLIcon },
-  { name: "Git", Icon: GitIcon },
-];
-
-const experience = [
-  { role: "Software Development", period: "2024 — Present" },
-];
 ---
 
 <main class="mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6">

@@ -3,7 +3,7 @@ import type { SvgComponent } from "astro/types";
 
 export interface TechItem {
   name: string;
-  Icon: SvgComponent;
+  icon: string;
 }
 
 interface Props {
@@ -14,55 +14,67 @@ interface Props {
 
 const { title = "Tech stack", items, duration = "25s" } = Astro.props;
 
-// Automatically fills wide screens when there are few items, and scales down to 1x as you add more
-const repeatCount = items.length > 0 ? Math.max(1, Math.ceil(12 / items.length)) : 0;
+const iconModules = import.meta.glob<{ default: SvgComponent }>(
+  "/src/assets/icons/*.svg",
+  { eager: true },
+);
+
+const resolvedItems = items
+  .map(({ name, icon }) => {
+    const file = icon.replace(/^(\/src\/assets\/icons\/|\.?\/)/, "");
+    const Icon = iconModules[`/src/assets/icons/${file}`]?.default;
+    return name && Icon ? { name, Icon } : null;
+  })
+  .filter((item): item is { name: string; Icon: SvgComponent } => item !== null);
+
+const repeatCount = resolvedItems.length > 0 ? Math.max(1, Math.ceil(12 / resolvedItems.length)) : 0;
 const group = Array.from({ length: repeatCount }, () =>
-  items.map((item, id) => ({ name: item.name, id })),
+  resolvedItems.map((item, id) => ({ name: item.name, id })),
 ).flat();
 ---
 
-<section aria-labelledby="tech-stack-heading" class="py-8">
-  <h2 id="tech-stack-heading" class="mb-4 font-display text-sm font-semibold text-text">
-    {title}
-  </h2>
+{
+  resolvedItems.length > 0 && (
+    <section aria-labelledby="tech-stack-heading" class="py-8">
+      <h2 id="tech-stack-heading" class="mb-4 font-display text-sm font-semibold text-text">
+        {title}
+      </h2>
 
-  <!-- Each SVG is rendered once in the DOM and reused via <use> -->
-  <svg
-    aria-hidden="true"
-    focusable="false"
-    class="pointer-events-none absolute h-0 w-0 overflow-hidden"
-  >
-    <defs>
-      {
-        items.map(({ Icon }, id) => (
-          <Icon id={`tech-icon-${id}`} width="16" height="16" />
-        ))
-      }
-    </defs>
-  </svg>
+      <!-- Each SVG is rendered once in the DOM and reused via <use> -->
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        class="pointer-events-none absolute h-0 w-0 overflow-hidden"
+      >
+        <defs>
+          {resolvedItems.map(({ Icon }, id) => (
+            <Icon id={`tech-icon-${id}`} width="16" height="16" />
+          ))}
+        </defs>
+      </svg>
 
-  <div class="marquee" style={`--marquee-duration: ${duration};`}>
-    <div class="marquee-track">
-      {
-        [0, 1].map((copy) => (
-          <ul class="marquee-group" aria-hidden={copy === 1 ? "true" : undefined}>
-            {group.map(({ name, id }, index) => (
-              <li
-                aria-hidden={copy === 0 && index >= items.length ? "true" : undefined}
-                class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-border bg-bg-header px-3 py-2 text-sm text-text"
-              >
-                <svg class="h-4 w-4 shrink-0" width="16" height="16" aria-hidden="true">
-                  <use href={`#tech-icon-${id}`} />
-                </svg>
-                <span class="whitespace-nowrap">{name}</span>
-              </li>
-            ))}
-          </ul>
-        ))
-      }
-    </div>
-  </div>
-</section>
+      <div class="marquee" style={`--marquee-duration: ${duration};`}>
+        <div class="marquee-track">
+          {[0, 1].map((copy) => (
+            <ul class="marquee-group" aria-hidden={copy === 1 ? "true" : undefined}>
+              {group.map(({ name, id }, index) => (
+                <li
+                  aria-hidden={copy === 0 && index >= resolvedItems.length ? "true" : undefined}
+                  class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-border bg-bg-header px-3 py-2 text-sm text-text"
+                >
+                  <svg class="h-4 w-4 shrink-0" width="16" height="16" aria-hidden="true">
+                    <use href={`#tech-icon-${id}`} />
+                  </svg>
+                  <span class="whitespace-nowrap">{name}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
 <style>
   .marquee {
