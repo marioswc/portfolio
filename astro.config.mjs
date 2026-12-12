@@ -13,6 +13,7 @@ export default defineConfig({
       name: 'Roboto',
       cssVariable: '--font-roboto',
       weights: ['100 900'],
+      styles: ['normal'],
       subsets: ['latin'],
     },
     {
