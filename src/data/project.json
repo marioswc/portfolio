@@ -1,10 +1,26 @@
 [
   {
-    "title": "",
-    "stack": [],
-    "description": "",
-    "href": "",
+    "title": "DailyQuo",
+    "stack": ["React", "JavaScript", "REST API"],
+    "description": "Web application built with React that delivers a single inspirational quote for each day of the year using an external API.",
+    "href": "https://github.com/marioswc/dailyquo",
+    "demo": "https://dailyquo.vercel.app/",
+    "image": "dailyquo-preview.png"
+  },
+  {
+    "title": "Plate",
+    "stack": ["React Native", "Supabase", "REST API"],
+    "description": "Multiplatform social fitness app inspired by Hevy, powered by Supabase and integrated with a public exercise API.",
+    "href": "https://github.com/marioswc/plate",
     "demo": "",
-    "image": ""
+    "image": "plate-preview.png"
+  },
+  {
+    "title": "DSAC",
+    "stack": ["Laravel", "MySQL"],
+    "description": "Accounting management system featuring authentication, role management, appointment scheduling, PDF generation, email notifications, and document uploads.",
+    "href": "https://github.com/marioswc/dsac",
+    "demo": "",
+    "image": "dsac-preview.png"
   }
 ]
