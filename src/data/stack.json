@@ -12,8 +12,16 @@
     "icon": "react.svg"
   },
   {
+    "name": "Node.js",
+    "icon": "nodejs.svg"
+  },
+  {
     "name": "PostgreSQL",
     "icon": "postgresql.svg"
+  },
+  {
+    "name": "MySQL",
+    "icon": "mysql.svg"
   },
   {
     "name": "Git",
