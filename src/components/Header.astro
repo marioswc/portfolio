@@ -12,10 +12,17 @@ const navItems = [
 ---
 
 <header class="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur-md">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-text focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-text-secondary"
+  >
+    Skip to main content
+  </a>
   <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
     <!-- Brand -->
     <a
       href="#home"
+      aria-label="Mario Mendoza — Home"
       class="flex items-center gap-2.5 text-text transition-opacity hover:opacity-80"
     >
       <Logo class="h-6 w-6 shrink-0" aria-hidden="true" />
@@ -41,7 +48,8 @@ const navItems = [
     <a
       href="https://github.com/marioswc"
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener noreferrer me"
+      aria-label="Mario Mendoza on GitHub (opens in a new tab)"
       class="hidden items-center gap-2 text-sm font-medium text-text transition-opacity hover:opacity-70 md:inline-flex"
     >
       <GitLogo class="h-4 w-4" aria-hidden="true" />
@@ -76,7 +84,8 @@ const navItems = [
           <a
             href="https://github.com/marioswc"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer me"
+            aria-label="Mario Mendoza on GitHub (opens in a new tab)"
             class="flex items-center gap-2 rounded-md px-3 py-2 font-medium text-text transition-colors hover:bg-bg-header"
           >
             <GitLogo class="h-4 w-4" aria-hidden="true" />
@@ -119,7 +128,10 @@ const navItems = [
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && menu.dataset.open === "true") setOpen(false);
+      if (e.key === "Escape" && menu.dataset.open === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
     });
   }
 </script>
