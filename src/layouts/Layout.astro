@@ -4,9 +4,10 @@ import { Font } from "astro:assets";
 
 interface Props {
   title?: string;
+  noindex?: boolean;
 }
 
-const { title = "@marioswc portfolio" } = Astro.props;
+const { title = "@marioswc portfolio", noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -15,6 +16,8 @@ const { title = "@marioswc portfolio" } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <Font cssVariable="--font-sora" preload />
     <Font cssVariable="--font-roboto" preload />
     <title>{title}</title>
