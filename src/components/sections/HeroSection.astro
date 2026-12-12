@@ -20,8 +20,8 @@ interface Props {
 const {
   id = "home",
   greeting = "Hey, I'm Mario.",
-  headline = "I build reliable software.",
-  description = "Full-stack developer focused on backend systems, clean interfaces, and scalable applications.",
+  headline = "Building better software.",
+  description = "Software Developer from Yucatán, México, focused on backend systems, clean interfaces, and scalable applications.",
   statusText = "Open to opportunities",
   avatar = defaultAvatar,
   avatarAlt = "Mario Mendoza",
@@ -35,11 +35,14 @@ const {
   aria-labelledby="hero-heading"
   class="scroll-mt-20 flex flex-col-reverse items-center justify-between gap-10 py-14 sm:py-20 md:flex-row"
 >
-  <div class="min-w-0 max-w-xl">
-    <h1 id="hero-heading" class="font-display text-3xl font-bold tracking-tight text-text sm:text-5xl sm:leading-[1.12]">
+  <div class="min-w-0 flex-1">
+    <h1
+      id="hero-heading"
+      class="font-display text-3xl font-bold tracking-tight text-text sm:text-4xl lg:text-5xl lg:leading-[1.12]"
+    >
       {greeting}
       <br />
-      {headline}
+      <span class="lg:whitespace-nowrap">{headline}</span>
     </h1>
     <p class="mt-4 max-w-md text-base leading-relaxed text-muted">
       {description}
@@ -52,7 +55,7 @@ const {
 
   <!-- Avatar & availability -->
   <div class="flex shrink-0 flex-col items-start gap-3 md:items-center">
-    <div class="h-44 w-44 overflow-hidden rounded-full border border-border bg-bg-header sm:h-52 sm:w-52">
+    <div class="h-44 w-44 overflow-hidden rounded-full border border-border bg-bg-header drop-shadow-lg sm:h-52 sm:w-52">
       <Image
         src={avatar}
         alt={avatarAlt}
