@@ -1,6 +1,12 @@
 ---
 import "@/styles/global.css";
 import { Font } from "astro:assets";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "@marioswc portfolio" } = Astro.props;
 ---
 
 <!doctype html>
@@ -11,7 +17,7 @@ import { Font } from "astro:assets";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--font-sora" preload />
     <Font cssVariable="--font-roboto" preload />
-    <title>@marioswc portfolio</title>
+    <title>{title}</title>
   </head>
   <body>
     <slot />

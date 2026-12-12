@@ -1,0 +1,35 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import PrimaryButton from "@/components/ui/PrimaryButton.astro";
+import SecondaryButton from "@/components/ui/SecondaryButton.astro";
+---
+
+<Layout title="Page not found | @marioswc">
+  <Header />
+
+  <main
+    id="main-content"
+    class="mx-auto flex w-full min-w-0 max-w-5xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6"
+  >
+    <p class="inline-flex items-center gap-2 rounded-full border border-border bg-bg-header px-3 py-1 font-mono text-xs text-muted">
+      Error 404
+    </p>
+
+    <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-text sm:text-6xl">
+      Page not found.
+    </h1>
+
+    <p class="mt-4 max-w-md text-base leading-relaxed text-muted">
+      The page you're looking for doesn't exist or may have been moved.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <PrimaryButton href="/">Back to Home</PrimaryButton>
+      <SecondaryButton href="/#projects">View Projects</SecondaryButton>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
