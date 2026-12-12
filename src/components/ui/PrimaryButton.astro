@@ -1,0 +1,41 @@
+---
+interface Props {
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
+  fullWidth?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  type = "button",
+  target,
+  rel = target === "_blank" ? "noopener noreferrer" : undefined,
+  ariaLabel,
+  fullWidth = false,
+  class: className = "",
+} = Astro.props;
+
+const classes = [
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-text px-4 py-2.5 text-sm font-medium text-text-secondary transition-opacity hover:opacity-85",
+  fullWidth && "w-full",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+{
+  href ? (
+    <a href={href} target={target} rel={rel} aria-label={ariaLabel} class={classes}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} aria-label={ariaLabel} class={classes}>
+      <slot />
+    </button>
+  )
+}

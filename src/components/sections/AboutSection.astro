@@ -1,0 +1,22 @@
+---
+interface Props {
+  id?: string;
+  title?: string;
+  bio?: string;
+}
+
+const {
+  id = "about",
+  title = "About",
+  bio = "Computer Systems Engineering graduate from Instituto Tecnológico de Mérida. Currently looking for my first role to ship real features and grow with a strong team.",
+} = Astro.props;
+---
+
+<section id={id} aria-labelledby="about-heading" class="scroll-mt-20">
+  <h2 id="about-heading" class="mb-4 font-display text-base font-semibold">
+    {title}
+  </h2>
+  <p class="text-sm leading-relaxed text-muted">
+    {bio}
+  </p>
+</section>

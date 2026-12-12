@@ -1,15 +1,23 @@
 ---
-import "../styles/global.css";
+import "@/styles/global.css";
+import { Font } from "astro:assets";
+import Seo, { type SeoProps } from "@/components/Seo.astro";
+
+type Props = SeoProps;
+
+const { title, description, noindex } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo title={title} description={description} noindex={noindex} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <title>@marioswc portfolio</title>
+    <link rel="sitemap" href="/sitemap.xml" />
+    <Font cssVariable="--font-sora" preload />
+    <Font cssVariable="--font-roboto" preload />
   </head>
   <body>
     <slot />

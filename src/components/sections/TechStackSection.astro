@@ -1,0 +1,148 @@
+---
+import type { SvgComponent } from "astro/types";
+
+export interface TechItem {
+  name: string;
+  icon: string;
+}
+
+interface Props {
+  title?: string;
+  items: TechItem[];
+  duration?: string;
+}
+
+const { title = "Tech stack", items, duration = "32s" } = Astro.props;
+
+const iconModules = import.meta.glob<{ default: SvgComponent }>(
+  "/src/assets/icons/*.svg",
+  { eager: true },
+);
+
+const resolvedItems = items.flatMap(({ name, icon }) => {
+  const file = icon.replace(/^(\/src\/assets\/icons\/|\.?\/)/, "");
+  const mod = iconModules[`/src/assets/icons/${file}`] as { default: SvgComponent } | undefined;
+  return name && mod ? [{ name, Icon: mod.default }] : [];
+});
+
+const repeatCount = resolvedItems.length > 0 ? Math.max(1, Math.ceil(12 / resolvedItems.length)) : 0;
+const cycles = Array.from({ length: repeatCount }, (_, cycleIndex) => cycleIndex);
+---
+
+{
+  resolvedItems.length > 0 && (
+    <section aria-labelledby="tech-stack-heading" class="py-8">
+      <h2 id="tech-stack-heading" class="mb-4 font-display text-sm font-semibold text-text">
+        {title}
+      </h2>
+
+      <!-- Each SVG is rendered once in the DOM and reused via <use> -->
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        class="pointer-events-none absolute h-0 w-0 overflow-hidden"
+      >
+        <defs>
+          {resolvedItems.map(({ Icon }, id) => (
+            <Icon id={`tech-icon-${id}`} width="16" height="16" />
+          ))}
+        </defs>
+      </svg>
+
+      <div class="marquee" style={`--marquee-duration: ${duration};`}>
+        <div class="marquee-track">
+          {[0, 1].map((copy) => (
+            <ul class="marquee-group" aria-hidden={copy === 1 ? "true" : undefined}>
+              {cycles.map((cycle) => (
+                <>
+                  {resolvedItems.map(({ name }, id) => (
+                    <li
+                      aria-hidden={copy === 0 && cycle > 0 ? "true" : undefined}
+                      class="inline-flex shrink-0 select-none items-center gap-2 rounded-lg border border-border bg-bg-header px-3 py-2 text-sm text-text transition-colors duration-200 hover:border-text/30 hover:bg-bg"
+                    >
+                      <svg class="h-4 w-4 shrink-0" width="16" height="16" aria-hidden="true">
+                        <use href={`#tech-icon-${id}`} />
+                      </svg>
+                      <span class="whitespace-nowrap">{name}</span>
+                    </li>
+                  ))}
+                  <li
+                    aria-hidden="true"
+                    class="marquee-divider mx-1.5 h-4 w-px shrink-0 rounded-full bg-border"
+                  />
+                </>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .marquee {
+    --marquee-gap: 0.625rem;
+    overflow: hidden;
+    contain: layout style paint;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: marquee-scroll var(--marquee-duration, 32s) linear infinite;
+  }
+
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--marquee-gap);
+    padding-right: var(--marquee-gap);
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      mask-image: none;
+    }
+
+    .marquee-track {
+      width: auto;
+      will-change: auto;
+      animation: none;
+    }
+
+    .marquee-group {
+      flex-wrap: wrap;
+      padding-right: 0;
+    }
+
+    .marquee-group[aria-hidden="true"],
+    .marquee-group li[aria-hidden="true"],
+    .marquee-divider {
+      display: none;
+    }
+  }
+</style>
