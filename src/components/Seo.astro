@@ -1,0 +1,137 @@
+---
+import { getImage } from "astro:assets";
+import ogBanner from "@/assets/images/og-image.jpg";
+
+export interface SeoProps {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = "Mario Mendoza Cáceres — Software Developer",
+  description = "Software Developer in Yucatán, México building web and mobile apps with TypeScript, React, React Native, Node.js, Laravel, and PostgreSQL.",
+  noindex = false,
+} = Astro.props as SeoProps;
+
+const siteUrl = Astro.site ?? new URL("https://www.mariosdev.me");
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+
+let ogImageUrl: string | undefined;
+if (!noindex) {
+  const optimizedOgImage = await getImage({
+    src: ogBanner,
+    width: 1200,
+    height: 630,
+    format: "jpeg",
+  });
+  ogImageUrl = new URL(optimizedOgImage.src, siteUrl).href;
+}
+
+const jsonLd = !noindex
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": `${siteUrl.origin}/#person`,
+          name: "Mario Mendoza Cáceres",
+          alternateName: ["Mario Mendoza", "@marioswc"],
+          jobTitle: "Software Developer",
+          description,
+          url: siteUrl.href,
+          email: "mailto:mario.mendozac@icloud.com",
+          image: ogImageUrl,
+          address: {
+            "@type": "PostalAddress",
+            addressRegion: "Yucatán",
+            addressCountry: "MX",
+          },
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: "Instituto Tecnológico de Mérida",
+          },
+          knowsLanguage: ["Spanish", "English"],
+          knowsAbout: [
+            "JavaScript",
+            "TypeScript",
+            "HTML",
+            "CSS",
+            "Tailwind CSS",
+            "Node.js",
+            "Laravel",
+            "React",
+            "React Native",
+            "MySQL",
+            "PostgreSQL",
+            "Git",
+            "GitHub",
+          ],
+          sameAs: [
+            "https://github.com/marioswc",
+            "https://www.linkedin.com/in/marioswc/",
+          ],
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${siteUrl.origin}/#website`,
+          name: "Mario Mendoza — Portfolio",
+          url: siteUrl.href,
+          description,
+          inLanguage: "en",
+          author: {
+            "@id": `${siteUrl.origin}/#person`,
+          },
+        },
+      ],
+    }
+  : null;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content="Mario Mendoza Cáceres" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+
+{
+  !noindex && (
+    <>
+      <link rel="canonical" href={canonicalUrl} />
+
+      <!-- Open Graph -->
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:site_name" content="Mario Mendoza — Portfolio" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      {ogImageUrl && (
+        <>
+          <meta property="og:image" content={ogImageUrl} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content="Mario Mendoza — Software Developer portfolio preview" />
+        </>
+      )}
+      <meta property="og:locale" content="en_US" />
+
+      <!-- Twitter / X -->
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      {ogImageUrl && (
+        <>
+          <meta name="twitter:image" content={ogImageUrl} />
+          <meta name="twitter:image:alt" content="Mario Mendoza — Software Developer portfolio preview" />
+        </>
+      )}
+
+      <!-- Structured Data -->
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd)}
+      />
+    </>
+  )
+}
