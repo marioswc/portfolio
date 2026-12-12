@@ -60,7 +60,7 @@ const group = Array.from({ length: repeatCount }, () =>
               {group.map(({ name, id }, index) => (
                 <li
                   aria-hidden={copy === 0 && index >= resolvedItems.length ? "true" : undefined}
-                  class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-border bg-bg-header px-3 py-2 text-sm text-text"
+                  class="inline-flex shrink-0 select-none items-center gap-2 rounded-lg border border-border bg-bg-header px-3 py-2 text-sm text-text transition-colors duration-200 hover:border-text/30 hover:bg-bg"
                 >
                   <svg class="h-4 w-4 shrink-0" width="16" height="16" aria-hidden="true">
                     <use href={`#tech-icon-${id}`} />
