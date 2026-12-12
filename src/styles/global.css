@@ -20,7 +20,7 @@
     --color-bg-header: var(--bg-header);
     --color-border: var(--border);
     --color-bg-dot: var(--bg-dot);
-    ---color-border-dot: var(--border-dot);
+    --color-border-dot: var(--border-dot);
     --color-text: var(--text);
     --color-text-secondary: var(--text-secondary);
     --color-muted: var(--muted);
@@ -55,9 +55,40 @@
         text-wrap: pretty;
     }
 
+    img {
+        -webkit-user-drag: none;
+        user-select: none;
+    }
+
     :focus-visible {
         outline: 2px solid var(--color-text);
         outline-offset: 2px;
         border-radius: 4px;
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-border) var(--color-bg);
+        }
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--color-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: var(--color-border);
+        border: 2px solid var(--color-bg);
+        border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--color-muted);
     }
 }
