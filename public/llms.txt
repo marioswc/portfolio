@@ -1,28 +1,28 @@
 # Mario Mendoza Cáceres
 
-> Software Developer based in Yucatán, México. Computer Systems Engineering student at Instituto Tecnológico de Mérida (2022–2026).
+> Software Developer from Yucatán, México, focused on backend systems, clean interfaces, and scalable applications. Open to opportunities.
 
 ## About
 
-Software developer focused on building web and mobile applications using JavaScript, TypeScript, React, React Native, Node.js, Laravel, MySQL, and PostgreSQL.
+Computer Systems Engineering graduate from Instituto Tecnológico de Mérida (2022–2026). Currently looking for my first role to ship real features and grow with a strong team.
 
-## Skills
+## Tech Stack & Skills
 
 - **Languages:** JavaScript, TypeScript
 - **Frontend:** HTML, CSS, Tailwind CSS, React, React Native
 - **Backend:** Node.js, Laravel
-- **Databases:** MySQL, PostgreSQL
+- **Databases:** MySQL, PostgreSQL, Supabase
 - **Tools:** Git, GitHub
 
 ## Featured Projects
 
-- **DailyQuo** — Web application built with React that delivers a single inspirational quote for each day of the year using an external API.
-- **Plate** — Multiplatform social fitness app inspired by Hevy, built with React Native, powered by Supabase and integrated with a public exercise API.
-- **DSAC** — Accounting management system built with Laravel featuring authentication, role management, appointment scheduling, PDF generation, email notifications, and document uploads.
+- **DailyQuo** (`React`, `JavaScript`, `REST API`) — Web application built with React that delivers a single inspirational quote for each day of the year using an external API. Live demo: https://dailyquo.vercel.app/ | Repo: https://github.com/marioswc/dailyquo
+- **Plate** (`React Native`, `Supabase`, `REST API`) — Multiplatform social fitness app inspired by Hevy, powered by Supabase and integrated with a public exercise API. Repo: https://github.com/marioswc/plate
+- **DSAC** (`Laravel`, `MySQL`) — Accounting management system featuring authentication, role management, appointment scheduling, PDF generation, email notifications, and document uploads. Repo: https://github.com/marioswc/dsac
 
-## Education
+## Journey
 
-- **Instituto Tecnológico de Mérida** (2022–2026) — Bachelor of Science in Computer Systems Engineering
+- **B.S. in Computer Systems Engineering — Instituto Tecnológico de Mérida (ITM)** (2022–2026)
 
 ## Languages
 
