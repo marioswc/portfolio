@@ -1,38 +1,21 @@
 # Mario Mendoza Cáceres
 
-> Software Developer from Yucatán, México, focused on backend systems, clean interfaces, and scalable applications. Open to opportunities.
+> Software Developer from Yucatán, México, focused on backend systems, clean interfaces, and scalable applications. Computer Systems Engineering graduate from Instituto Tecnológico de Mérida (2022–2026).
 
-## About
+## Main
 
-Computer Systems Engineering graduate from Instituto Tecnológico de Mérida (2022–2026). Currently looking for my first role to ship real features and grow with a strong team.
+- [Portfolio](https://www.mariosdev.me/): Personal developer portfolio showcasing featured projects, tech stack, and contact links.
+- [Resume (PDF)](https://www.mariosdev.me/resume.pdf): Downloadable curriculum vitae for Mario Mendoza Cáceres.
 
-## Tech Stack & Skills
+## Projects
 
-- **Languages:** JavaScript, TypeScript
-- **Frontend:** HTML, CSS, Tailwind CSS, React, React Native
-- **Backend:** Node.js, Laravel
-- **Databases:** MySQL, PostgreSQL, Supabase
-- **Tools:** Git, GitHub
+- [DailyQuo (Live Demo)](https://dailyquo.vercel.app/): Web application built with React that delivers a single inspirational quote for each day of the year using an external API.
+- [DailyQuo (GitHub)](https://github.com/marioswc/dailyquo): Source code for DailyQuo (`React`, `JavaScript`, `REST API`).
+- [Plate (GitHub)](https://github.com/marioswc/plate): Multiplatform social fitness app inspired by Hevy, built with `React Native`, `Supabase`, and a public exercise API.
+- [DSAC (GitHub)](https://github.com/marioswc/dsac): Accounting management system built with `Laravel` and `MySQL` featuring authentication, role management, appointment scheduling, PDF generation, email notifications, and document uploads.
 
-## Featured Projects
+## Profiles & Contact
 
-- **DailyQuo** (`React`, `JavaScript`, `REST API`) — Web application built with React that delivers a single inspirational quote for each day of the year using an external API. Live demo: https://dailyquo.vercel.app/ | Repo: https://github.com/marioswc/dailyquo
-- **Plate** (`React Native`, `Supabase`, `REST API`) — Multiplatform social fitness app inspired by Hevy, powered by Supabase and integrated with a public exercise API. Repo: https://github.com/marioswc/plate
-- **DSAC** (`Laravel`, `MySQL`) — Accounting management system featuring authentication, role management, appointment scheduling, PDF generation, email notifications, and document uploads. Repo: https://github.com/marioswc/dsac
-
-## Journey
-
-- **B.S. in Computer Systems Engineering — Instituto Tecnológico de Mérida (ITM)** (2022–2026)
-
-## Languages
-
-- Spanish (Native)
-- English (B1)
-
-## Links
-
-- Portfolio: https://www.mariosdev.me/
-- Resume (PDF): https://www.mariosdev.me/resume.pdf
-- GitHub: https://github.com/marioswc
-- LinkedIn: https://www.linkedin.com/in/marioswc/
-- Email: mario.mendozac@icloud.com
+- [GitHub](https://github.com/marioswc): Open-source repositories and personal projects by `@marioswc`.
+- [LinkedIn](https://www.linkedin.com/in/marioswc/): Professional profile for Mario Mendoza Cáceres.
+- [Email](mailto:mario.mendozac@icloud.com): Direct contact email (`mario.mendozac@icloud.com`).
