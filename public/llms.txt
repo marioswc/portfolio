@@ -5,6 +5,7 @@
 ## Main
 
 - [Portfolio](https://www.mariosdev.me/): Personal developer portfolio showcasing featured projects, tech stack, and contact links.
+- [Links](https://www.mariosdev.me/links/): Quick-access hub with Mario Mendoza's portfolio, downloadable resume, social profiles, and contact link.
 - [Resume (PDF)](https://www.mariosdev.me/resume.pdf): Downloadable curriculum vitae for Mario Mendoza Cáceres.
 
 ## Projects
@@ -18,4 +19,6 @@
 
 - [GitHub](https://github.com/marioswc): Open-source repositories and personal projects by `@marioswc`.
 - [LinkedIn](https://www.linkedin.com/in/marioswc/): Professional profile for Mario Mendoza Cáceres.
+- [YouTube](https://www.youtube.com/@marioswc/): YouTube channel by `@marioswc`.
+- [Instagram](https://www.instagram.com/mariosflx/): Instagram profile (`@mariosflx`).
 - [Email](mailto:mario.mendozac@icloud.com): Direct contact email (`mario.mendozac@icloud.com`).

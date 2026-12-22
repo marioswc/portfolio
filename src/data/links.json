@@ -1,0 +1,43 @@
+{
+  "socials": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/marioswc",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/marioswc/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@marioswc/",
+      "icon": "youtube"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/mariosflx/",
+      "icon": "instagram"
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "href": "/",
+      "icon": "globe",
+      "featured": true
+    },
+    {
+      "label": "Resume (PDF)",
+      "href": "/resume.pdf",
+      "download": "Mario-Mendoza-Resume.pdf",
+      "icon": "file"
+    },
+    {
+      "label": "Contact Me",
+      "href": "mailto:mario.mendozac@icloud.com",
+      "icon": "mail"
+    }
+  ]
+}

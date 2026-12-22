@@ -1,0 +1,230 @@
+---
+import { Image } from "astro:assets";
+import type { SvgComponent } from "astro/types";
+import Layout from "@/layouts/Layout.astro";
+import Footer from "@/components/Footer.astro";
+import avatar from "@/assets/images/mariospp.jpg";
+import GitHubIcon from "@/assets/icons/GitHub.svg";
+import LinkedInIcon from "@/assets/icons/linkedin.svg";
+import YouTubeIcon from "@/assets/icons/youtube.svg";
+import InstagramIcon from "@/assets/icons/instagram.svg";
+import GlobeIcon from "@/assets/icons/globe.svg";
+import linksData from "@/data/links.json";
+
+type BrandIconKey = "github" | "linkedin" | "youtube" | "instagram" | "globe";
+type UiIconKey = "file" | "mail";
+type ActionIconKey = "download" | "external" | "internal";
+type LinkIconKey = BrandIconKey | UiIconKey;
+
+interface SocialItem {
+  label: string;
+  href: string;
+  icon: BrandIconKey;
+}
+
+interface LinkItem {
+  label: string;
+  href: string;
+  icon?: LinkIconKey;
+  download?: string;
+  featured?: boolean;
+}
+
+const brandIcons: Record<BrandIconKey, SvgComponent> = {
+  github: GitHubIcon,
+  linkedin: LinkedInIcon,
+  youtube: YouTubeIcon,
+  instagram: InstagramIcon,
+  globe: GlobeIcon,
+};
+
+const uiIconPaths: Record<UiIconKey | ActionIconKey, string> = {
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  external: '<path d="M7 17 17 7"/><path d="M7 7h10v10"/>',
+  internal: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+};
+
+const isBrandIcon = (icon?: LinkIconKey): icon is BrandIconKey =>
+  Boolean(icon && icon in brandIcons);
+
+const socials = linksData.socials as SocialItem[];
+const links = linksData.links as LinkItem[];
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+
+<Layout
+  title="Links — Mario Mendoza"
+  description="Quick links to Mario Mendoza's portfolio, resume, social profiles, and contact details."
+>
+  <main
+    id="main-content"
+    class="row-span-2 mx-auto flex w-full min-w-0 max-w-md flex-col justify-center gap-3 px-4 py-10 sm:py-14"
+  >
+    <!-- Profile Bento Card -->
+    <section
+      aria-labelledby="links-heading"
+      class="flex items-center justify-between gap-4 rounded-xl border border-border bg-bg-header p-4 sm:p-5"
+    >
+      <div class="min-w-0">
+        <h1
+          id="links-heading"
+          class="font-display text-2xl font-bold leading-[1.08] tracking-tight text-text sm:text-3xl"
+        >
+          Mario Mendoza
+        </h1>
+        <p class="mt-1 text-xs text-muted sm:text-sm">
+          Software Developer · Yucatán, MX
+        </p>
+      </div>
+
+      <div class="h-18 w-18 shrink-0 overflow-hidden rounded-lg border border-border bg-bg shadow-xs sm:h-20 sm:w-20">
+        <Image
+          src={avatar}
+          alt="Mario Mendoza"
+          width={80}
+          height={80}
+          densities={[1, 2]}
+          priority
+          draggable="false"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </section>
+
+    <!-- Bento Social Row -->
+    {
+      socials.length > 0 && (
+        <nav aria-label="Social profiles">
+          <ul class="grid grid-flow-col auto-cols-fr gap-2.5">
+            {socials.map(({ label, href, icon }) => {
+              const external = isExternal(href);
+              const Icon = brandIcons[icon];
+              return (
+                <li>
+                  <a
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer me" : undefined}
+                    aria-label={external ? `${label} (opens in a new tab)` : label}
+                    title={label}
+                    class="group flex h-12 items-center justify-center rounded-lg border border-border bg-bg-header text-text transition duration-200 ease-linear hover:border-text/30 hover:bg-bg active:scale-[0.98]"
+                  >
+                    {Icon && (
+                      <Icon
+                        class:list={[
+                          "h-[18px] w-[18px] transition-transform duration-200 ease-linear group-hover:scale-105",
+                          icon === "linkedin" && "[&_path]:fill-current",
+                        ]}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )
+    }
+
+    <!-- Main Links Stack -->
+    <nav aria-label="Main links" class="mt-2">
+      <ul class="flex flex-col gap-2.5">
+        {
+          links.map(({ label, href, icon, download, featured }) => {
+            const external = isExternal(href);
+            const isDownload = Boolean(download);
+            const isOutbound = external || href.startsWith("mailto:");
+            const actionIcon: ActionIconKey = isDownload
+              ? "download"
+              : isOutbound
+                ? "external"
+                : "internal";
+            const BrandIcon = isBrandIcon(icon) ? brandIcons[icon] : null;
+            const uiPath = icon && !BrandIcon ? uiIconPaths[icon] : null;
+
+            return (
+              <li>
+                <a
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer me" : undefined}
+                  download={download}
+                  class:list={[
+                    "group flex w-full items-center justify-between gap-3 rounded-lg border px-3.5 py-3 transition duration-200 ease-linear active:scale-[0.99]",
+                    featured
+                      ? "border-text bg-text text-text-secondary hover:opacity-90"
+                      : "border-border bg-bg text-text hover:border-text/30 hover:bg-bg-header",
+                  ]}
+                >
+                  <span class="flex min-w-0 items-center gap-3">
+                    <span
+                      class:list={[
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors duration-200 ease-linear",
+                        featured
+                          ? "bg-white/12 text-text-secondary"
+                          : "border border-border bg-bg-header text-text group-hover:bg-bg",
+                      ]}
+                      aria-hidden="true"
+                    >
+                      {BrandIcon ? (
+                        <BrandIcon
+                          class:list={["h-4 w-4", icon === "linkedin" && "[&_path]:fill-current"]}
+                        />
+                      ) : uiPath ? (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="h-4 w-4"
+                          set:html={uiPath}
+                        />
+                      ) : null}
+                    </span>
+
+                    <span class="truncate font-display text-sm font-medium tracking-tight">
+                      {label}
+                    </span>
+                  </span>
+
+                  <span
+                    class:list={[
+                      "shrink-0 transition-transform duration-200 ease-linear",
+                      featured ? "text-text-secondary/80" : "text-muted group-hover:text-text",
+                      isDownload
+                        ? "group-hover:translate-y-0.5"
+                        : isOutbound
+                          ? "group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          : "group-hover:translate-x-0.5",
+                    ]}
+                    aria-hidden="true"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="h-4 w-4"
+                      set:html={uiIconPaths[actionIcon]}
+                    />
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </main>
+
+  <Footer />
+</Layout>
