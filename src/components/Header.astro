@@ -17,7 +17,7 @@ const navItems = [
     <a
       href="/#home"
       aria-label="Mario Mendoza — Home"
-      class="flex items-center gap-2.5 text-text transition-opacity hover:opacity-80"
+      class="flex items-center gap-2.5 text-text transition-opacity duration-200 ease-linear hover:opacity-80"
     >
       <Logo class="h-6 w-6 shrink-0" aria-hidden="true" />
       <span class="font-display text-sm font-semibold tracking-tight whitespace-nowrap">
@@ -30,7 +30,7 @@ const navItems = [
       <ul class="flex items-center gap-7 text-sm">
         {navItems.map(({ label, href }) => (
           <li>
-            <a href={href} class="text-text transition-opacity hover:opacity-70">
+            <a href={href} class="text-text transition-opacity duration-200 ease-linear hover:opacity-70">
               {label}
             </a>
           </li>
@@ -44,7 +44,7 @@ const navItems = [
       target="_blank"
       rel="noopener noreferrer me"
       aria-label="Mario Mendoza on GitHub (opens in a new tab)"
-      class="hidden items-center gap-2 text-sm font-medium text-text transition-opacity hover:opacity-70 md:inline-flex"
+      class="hidden items-center gap-2 text-sm font-medium text-text transition-opacity duration-200 ease-linear hover:opacity-70 md:inline-flex"
     >
       <GitLogo class="h-4 w-4" aria-hidden="true" />
       <span>GitHub</span>
@@ -60,7 +60,7 @@ const navItems = [
     aria-label="Mobile navigation"
     data-open="false"
     inert
-    class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 ease-out data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 md:hidden"
+    class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 ease-linear data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 md:hidden"
   >
     <div class="overflow-hidden">
       <ul class="flex flex-col gap-1 border-t border-border bg-bg px-4 py-4 text-sm">
@@ -68,7 +68,7 @@ const navItems = [
           <li>
             <a
               href={href}
-              class="block rounded-md px-3 py-2 text-text transition-colors hover:bg-bg-header"
+              class="block rounded-md px-3 py-2 text-text transition-colors duration-200 ease-linear hover:bg-bg-header"
             >
               {label}
             </a>
@@ -80,7 +80,7 @@ const navItems = [
             target="_blank"
             rel="noopener noreferrer me"
             aria-label="Mario Mendoza on GitHub (opens in a new tab)"
-            class="flex items-center gap-2 rounded-md px-3 py-2 font-medium text-text transition-colors hover:bg-bg-header"
+            class="flex items-center gap-2 rounded-md px-3 py-2 font-medium text-text transition-colors duration-200 ease-linear hover:bg-bg-header"
           >
             <GitLogo class="h-4 w-4" aria-hidden="true" />
             <span>GitHub</span>

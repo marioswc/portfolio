@@ -44,7 +44,7 @@ const getImage = (image?: string) =>
         ];
 
         return (
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-border bg-bg transition-colors hover:border-text/30">
+          <article class="group flex flex-col overflow-hidden rounded-xl border border-border bg-bg transition-colors duration-200 ease-linear hover:border-text/30">
             {resolvedImage && (
               <div class="aspect-3/2 overflow-hidden border-b border-border bg-bg-header">
                 <Image
@@ -54,7 +54,7 @@ const getImage = (image?: string) =>
                   sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 320px"
                   loading="eager"
                   draggable="false"
-                  class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                  class="h-full w-full object-cover object-center transition-transform duration-300 ease-linear group-hover:scale-[1.02]"
                 />
               </div>
             )}
@@ -87,7 +87,7 @@ const getImage = (image?: string) =>
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${label}: ${title}`}
-                      class="inline-flex items-center gap-1 text-text transition-opacity hover:opacity-75"
+                      class="inline-flex items-center gap-1 text-text transition-opacity duration-200 ease-linear hover:opacity-75"
                     >
                       {isDemo && <span class="h-1.5 w-1.5 rounded-full bg-status" aria-hidden="true" />}
                       <span>{label}</span>
@@ -99,7 +99,7 @@ const getImage = (image?: string) =>
                         stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        class="h-3.5 w-3.5 transition-transform duration-200 ease-linear group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
                       >
                         <path d="M7 17 17 7" />

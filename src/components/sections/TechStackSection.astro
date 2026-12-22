@@ -58,7 +58,7 @@ const cycles = Array.from({ length: repeatCount }, (_, cycleIndex) => cycleIndex
                   {resolvedItems.map(({ name }, id) => (
                     <li
                       aria-hidden={copy === 0 && cycle > 0 ? "true" : undefined}
-                      class="inline-flex shrink-0 select-none items-center gap-2 rounded-lg border border-border bg-bg-header px-3 py-2 text-sm text-text transition-colors duration-200 hover:border-text/30 hover:bg-bg"
+                      class="inline-flex shrink-0 select-none items-center gap-2 rounded-lg border border-border bg-bg-header px-3 py-2 text-sm text-text transition-colors duration-200 ease-linear hover:border-text/30 hover:bg-bg"
                     >
                       <svg class="h-4 w-4 shrink-0" width="16" height="16" aria-hidden="true">
                         <use href={`#tech-icon-${id}`} />

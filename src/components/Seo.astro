@@ -8,14 +8,18 @@ export interface SeoProps {
   noindex?: boolean;
 }
 
+const defaultDescription =
+  "Software Developer and Computer Systems Engineering graduate building clean web and mobile apps with TypeScript, React, React Native, Node.js, and Laravel.";
+
 const {
   title = "Mario Mendoza — Software Developer",
-  description = "Software Developer and Computer Systems Engineering graduate building clean web and mobile apps with TypeScript, React, React Native, Node.js, and Laravel.",
+  description = defaultDescription,
   noindex = false,
 } = Astro.props as SeoProps;
 
 const siteUrl = Astro.site ?? new URL("https://www.mariosdev.me");
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const isProfilePage = /^\/links\/?$/.test(Astro.url.pathname);
 
 let ogImageUrl: string | undefined;
 if (!noindex) {
@@ -38,7 +42,7 @@ const jsonLd = !noindex
           name: "Mario Mendoza Cáceres",
           alternateName: ["Mario Mendoza", "@marioswc"],
           jobTitle: "Software Developer",
-          description,
+          description: defaultDescription,
           url: siteUrl.href,
           email: "mailto:mario.mendozac@icloud.com",
           image: ogImageUrl,
@@ -70,6 +74,8 @@ const jsonLd = !noindex
           sameAs: [
             "https://github.com/marioswc",
             "https://www.linkedin.com/in/marioswc/",
+            "https://www.youtube.com/@marioswc/",
+            "https://www.instagram.com/mariosflx/",
           ],
         },
         {
@@ -77,9 +83,23 @@ const jsonLd = !noindex
           "@id": `${siteUrl.origin}/#website`,
           name: "Mario Mendoza — Portfolio",
           url: siteUrl.href,
-          description,
+          description: defaultDescription,
           inLanguage: "en",
           author: {
+            "@id": `${siteUrl.origin}/#person`,
+          },
+        },
+        {
+          "@type": isProfilePage ? "ProfilePage" : "WebPage",
+          "@id": `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          name: title,
+          description,
+          inLanguage: "en",
+          isPartOf: {
+            "@id": `${siteUrl.origin}/#website`,
+          },
+          mainEntity: {
             "@id": `${siteUrl.origin}/#person`,
           },
         },
