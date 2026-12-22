@@ -1,6 +1,5 @@
 ---
-import Logo from "@/assets/logo.svg";
-import GitLogo from "@/assets/icons/GitHub.svg";
+import GitLogo from "@/assets/icons/social/GitHub.svg";
 import MenuButton from "@/components/ui/MenuButton.astro";
 
 const navItems = [
@@ -19,7 +18,16 @@ const navItems = [
       aria-label="Mario Mendoza — Home"
       class="flex items-center gap-2.5 text-text transition-opacity duration-200 ease-linear hover:opacity-80"
     >
-      <Logo class="h-6 w-6 shrink-0" aria-hidden="true" />
+      <img
+        src="/favicon.svg"
+        alt=""
+        width="24"
+        height="24"
+        decoding="async"
+        draggable="false"
+        aria-hidden="true"
+        class="h-6 w-6 shrink-0"
+      />
       <span class="font-display text-sm font-semibold tracking-tight whitespace-nowrap">
         Mario Mendoza
       </span>

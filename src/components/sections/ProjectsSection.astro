@@ -4,7 +4,7 @@ import type { ImageMetadata } from "astro";
 
 export interface ProjectItem {
   title: string;
-  stack: string | string[];
+  stack: string[];
   description: string;
   href: string;
   demo?: string;
@@ -20,12 +20,12 @@ interface Props {
 const { id = "projects", title = "Featured projects", projects } = Astro.props;
 
 const projectImages = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/assets/images/*.{png,jpg,jpeg,webp,avif}",
+  "/src/assets/images/projects/*.{png,jpg,jpeg,webp,avif}",
   { eager: true },
 );
 
 const getImage = (image?: string) =>
-  image ? projectImages[`/src/assets/images/${image.replace(/^(\/src\/assets\/images\/|\.?\/)/, "")}`]?.default : undefined;
+  image ? projectImages[`/src/assets/images/projects/${image}`]?.default : undefined;
 ---
 
 <section id={id} aria-labelledby="projects-heading" class="scroll-mt-20 py-10">
@@ -37,7 +37,6 @@ const getImage = (image?: string) =>
     {
       projects.map(({ title, stack, description, href, demo, image }) => {
         const resolvedImage = getImage(image);
-        const stackItems = Array.isArray(stack) ? stack : stack ? [stack] : [];
         const links = [
           ...(href ? [{ label: "View Project", url: href, isDemo: false }] : []),
           ...(demo ? [{ label: "Live Demo", url: demo, isDemo: true }] : []),
@@ -52,7 +51,7 @@ const getImage = (image?: string) =>
                   alt={title}
                   widths={[400, 800]}
                   sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 320px"
-                  loading="eager"
+                  loading="lazy"
                   draggable="false"
                   class="h-full w-full object-cover object-center transition-transform duration-300 ease-linear group-hover:scale-[1.02]"
                 />
@@ -63,12 +62,12 @@ const getImage = (image?: string) =>
               <h3 class="font-display text-xs font-semibold uppercase tracking-wider text-text">
                 {title}
               </h3>
-              {stackItems.length > 0 && (
+              {stack.length > 0 && (
                 <ul
                   class="mt-2.5 flex flex-wrap gap-1.5"
                   aria-label={`Technologies used in ${title}`}
                 >
-                  {stackItems.map((tech) => (
+                  {stack.map((tech) => (
                     <li class="rounded-md border border-border bg-bg-header px-2 py-0.5 text-xs text-muted">
                       {tech}
                     </li>
@@ -87,7 +86,7 @@ const getImage = (image?: string) =>
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${label}: ${title}`}
-                      class="inline-flex items-center gap-1 text-text transition-opacity duration-200 ease-linear hover:opacity-75"
+                      class="group/link inline-flex items-center gap-1 text-text transition-opacity duration-200 ease-linear hover:opacity-75"
                     >
                       {isDemo && <span class="h-1.5 w-1.5 rounded-full bg-status" aria-hidden="true" />}
                       <span>{label}</span>
@@ -99,7 +98,7 @@ const getImage = (image?: string) =>
                         stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        class="h-3.5 w-3.5 transition-transform duration-200 ease-linear group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        class="h-3.5 w-3.5 transition-transform duration-200 ease-linear group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
                         aria-hidden="true"
                       >
                         <path d="M7 17 17 7" />

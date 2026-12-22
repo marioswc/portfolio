@@ -1,6 +1,4 @@
 ---
-import Logo from "@/assets/logo.svg";
-
 const year = new Date().getFullYear();
 ---
 
@@ -12,7 +10,17 @@ const year = new Date().getFullYear();
       &copy; {year} All rights reserved.
     </small>
     <small class="flex items-center gap-2 text-xs text-text">
-      <Logo class="h-4 w-4 shrink-0" aria-hidden="true" />
+      <img
+        src="/favicon.svg"
+        alt=""
+        width="16"
+        height="16"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+        aria-hidden="true"
+        class="h-4 w-4 shrink-0"
+      />
       <strong class="font-display font-semibold tracking-tight">Mario Mendoza</strong>
     </small>
   </div>

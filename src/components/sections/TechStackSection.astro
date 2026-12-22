@@ -15,13 +15,12 @@ interface Props {
 const { title = "Tech stack", items, duration = "32s" } = Astro.props;
 
 const iconModules = import.meta.glob<{ default: SvgComponent }>(
-  "/src/assets/icons/*.svg",
+  "/src/assets/icons/stack/*.svg",
   { eager: true },
 );
 
 const resolvedItems = items.flatMap(({ name, icon }) => {
-  const file = icon.replace(/^(\/src\/assets\/icons\/|\.?\/)/, "");
-  const mod = iconModules[`/src/assets/icons/${file}`] as { default: SvgComponent } | undefined;
+  const mod = iconModules[`/src/assets/icons/stack/${icon}`];
   return name && mod ? [{ name, Icon: mod.default }] : [];
 });
 
