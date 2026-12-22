@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import ogBanner from "@/assets/images/og-image.jpg";
+import portrait from "@/assets/images/mariospp.jpg";
 
 export interface SeoProps {
   title?: string;
@@ -22,14 +23,24 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const isProfilePage = /^\/links\/?$/.test(Astro.url.pathname);
 
 let ogImageUrl: string | undefined;
+let personImageUrl: string | undefined;
 if (!noindex) {
-  const optimizedOgImage = await getImage({
-    src: ogBanner,
-    width: 1200,
-    height: 630,
-    format: "jpeg",
-  });
+  const [optimizedOgImage, optimizedPortrait] = await Promise.all([
+    getImage({
+      src: ogBanner,
+      width: 1200,
+      height: 630,
+      format: "jpeg",
+    }),
+    getImage({
+      src: portrait,
+      width: 400,
+      height: 400,
+      format: "jpeg",
+    }),
+  ]);
   ogImageUrl = new URL(optimizedOgImage.src, siteUrl).href;
+  personImageUrl = new URL(optimizedPortrait.src, siteUrl).href;
 }
 
 const jsonLd = !noindex
@@ -45,7 +56,7 @@ const jsonLd = !noindex
           description: defaultDescription,
           url: siteUrl.href,
           email: "mailto:mario.mendozac@icloud.com",
-          image: ogImageUrl,
+          image: personImageUrl,
           address: {
             "@type": "PostalAddress",
             addressRegion: "Yucatán",
@@ -120,7 +131,7 @@ const jsonLd = !noindex
       <link rel="canonical" href={canonicalUrl} />
 
       <!-- Open Graph -->
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={isProfilePage ? "profile" : "website"} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:site_name" content="Mario Mendoza — Portfolio" />
       <meta property="og:title" content={title} />
