@@ -59,16 +59,7 @@ const { class: className = "" } = Astro.props;
   const root = document.documentElement;
   const toggles = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
   const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  const getStoredTheme = () => {
-    try {
-      return localStorage.getItem("theme");
-    } catch {
-      return null;
-    }
-  };
 
   const setStoredTheme = (value: "light" | "dark") => {
     try {
@@ -91,15 +82,13 @@ const { class: className = "" } = Astro.props;
     }
   };
 
-  const applyTheme = (isDark: boolean, persist = false) => {
-    root.classList.toggle("dark", isDark);
-    if (persist) setStoredTheme(isDark ? "dark" : "light");
-    syncThemeUi(isDark);
-  };
-
   const toggleTheme = () => {
     const nextIsDark = !root.classList.contains("dark");
-    const update = () => applyTheme(nextIsDark, true);
+    const update = () => {
+      root.classList.toggle("dark", nextIsDark);
+      setStoredTheme(nextIsDark ? "dark" : "light");
+      syncThemeUi(nextIsDark);
+    };
 
     if (typeof document.startViewTransition === "function" && !reducedMotionQuery.matches) {
       document.startViewTransition(update);
@@ -114,16 +103,7 @@ const { class: className = "" } = Astro.props;
     btn.addEventListener("click", toggleTheme);
   });
 
-  colorSchemeQuery.addEventListener("change", (e) => {
-    if (!getStoredTheme()) {
-      applyTheme(e.matches, false);
-    }
-  });
-
-  window.addEventListener("storage", (e) => {
-    if (e.key === "theme") {
-      const isDark = e.newValue === "dark" || (e.newValue !== "light" && colorSchemeQuery.matches);
-      applyTheme(isDark, false);
-    }
+  window.addEventListener("themechange", (e) => {
+    syncThemeUi(Boolean((e as CustomEvent<boolean>).detail));
   });
 </script>
