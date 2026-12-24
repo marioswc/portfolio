@@ -18,6 +18,35 @@ const { title, description, noindex } = Astro.props;
     <link rel="sitemap" href="/sitemap.xml" />
     <Font cssVariable="--font-sora" preload />
     <Font cssVariable="--font-roboto" preload />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const getStored = () => {
+          try {
+            return localStorage.getItem("theme");
+          } catch {
+            return null;
+          }
+        };
+        const apply = (stored) => {
+          const isDark = stored === "dark" || (stored !== "light" && mq.matches);
+          root.classList.toggle("dark", isDark);
+          if (meta) {
+            const color = isDark ? meta.dataset.dark : meta.dataset.light;
+            if (color) meta.setAttribute("content", color);
+          }
+        };
+        apply(getStored());
+        window.addEventListener("storage", (e) => {
+          if (e.key === "theme") apply(e.newValue);
+        });
+        mq.addEventListener("change", () => {
+          if (!getStored()) apply(null);
+        });
+      })();
+    </script>
   </head>
   <body>
     <slot />

@@ -1,6 +1,7 @@
 ---
 import GitLogo from "@/assets/icons/social/GitHub.svg";
 import MenuButton from "@/components/ui/MenuButton.astro";
+import ThemeToggle from "@/components/ui/ThemeToggle.astro";
 
 const navItems = [
   { label: "Home", href: "/#home" },
@@ -46,20 +47,27 @@ const navItems = [
       </ul>
     </nav>
 
-    <!-- Desktop GitHub Link -->
-    <a
-      href="https://github.com/marioswc"
-      target="_blank"
-      rel="noopener noreferrer me"
-      aria-label="Mario Mendoza on GitHub (opens in a new tab)"
-      class="hidden items-center gap-2 text-sm font-medium text-text transition-opacity duration-200 ease-linear hover:opacity-70 md:inline-flex"
-    >
-      <GitLogo class="h-4 w-4" aria-hidden="true" />
-      <span>GitHub</span>
-    </a>
+    <!-- Actions -->
+    <div class="flex items-center gap-1.5 md:gap-3.5">
+      <div class="flex items-center gap-1.5">
+        <span class="hidden h-4 w-px bg-border md:block" aria-hidden="true"></span>
+        <ThemeToggle />
+        <span class="hidden h-4 w-px bg-border md:block" aria-hidden="true"></span>
+      </div>
 
-    <!-- Mobile Menu Button -->
-    <MenuButton id="menu-toggle" controls="mobile-menu" class="md:hidden" />
+      <a
+        href="https://github.com/marioswc"
+        target="_blank"
+        rel="noopener noreferrer me"
+        aria-label="Mario Mendoza on GitHub (opens in a new tab)"
+        class="hidden items-center gap-2 text-sm font-medium text-text transition-opacity duration-200 ease-linear hover:opacity-70 md:inline-flex"
+      >
+        <GitLogo class="h-4 w-4" aria-hidden="true" />
+        <span>GitHub</span>
+      </a>
+
+      <MenuButton id="menu-toggle" controls="mobile-menu" class="md:hidden" />
+    </div>
   </div>
 
   <!-- Mobile Navigation -->
