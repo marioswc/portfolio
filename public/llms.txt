@@ -13,10 +13,15 @@
 
 ## Projects
 
-- [DailyQuo (Live Demo)](https://dailyquo.vercel.app/): Web application built with React that delivers a single inspirational quote for each day of the year using an external API.
+- [DailyQuo (Demo)](https://dailyquo.vercel.app/): Web application built with React that delivers a single inspirational quote for each day of the year using an external API.
 - [DailyQuo (GitHub)](https://github.com/marioswc/dailyquo): Source code for DailyQuo (`React`, `JavaScript`, `REST API`).
 - [Plate (GitHub)](https://github.com/marioswc/plate): Multiplatform social fitness app inspired by Hevy, built with `React Native`, `Supabase`, and a public exercise API.
 - [DSAC (GitHub)](https://github.com/marioswc/dsac): Accounting management system built with `Laravel` and `MySQL` featuring authentication, role management, appointment scheduling, PDF generation, email notifications, and document uploads.
+
+## Journey
+
+- NASA Space Hackathon (2026): Participant — Built health monitoring software for astronauts on space missions.
+- B.S. in Computer Systems — Instituto Tecnológico de Mérida (2022–2026): Focused on software engineering, databases, and full-stack web apps.
 
 ## Profiles & Contact
 
