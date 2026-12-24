@@ -1,26 +1,59 @@
 [
   {
+    "slug": "dailyquo",
     "title": "DailyQuo",
     "stack": ["React", "JavaScript", "REST API"],
     "description": "Web application built with React that delivers a single inspirational quote for each day of the year using an external API.",
     "href": "https://github.com/marioswc/dailyquo",
     "demo": "https://dailyquo.vercel.app/",
-    "image": "dailyquo-preview.png"
+    "image": "dailyquo-preview.png",
+    "caseStudy": {
+      "tagline": "Daily inspirational quote web app",
+      "overview": "A minimal web application designed to surface one curated inspirational quote for each day of the year, keeping the reading experience calm, fast, and distraction-free.",
+      "highlights": [
+        "Fetches quote data from an external REST API with clean loading and fallback states.",
+        "Maps each day of the year to a single daily quote for a consistent experience.",
+        "Responsive React interface deployed live on Vercel."
+      ],
+      "architecture": "Structured with modular React components separating API data fetching from UI presentation to keep state predictable and easy to maintain."
+    }
   },
   {
+    "slug": "plate",
     "title": "Plate",
     "stack": ["React Native", "Supabase", "REST API"],
     "description": "Multiplatform social fitness app inspired by Hevy, powered by Supabase and integrated with a public exercise API.",
     "href": "https://github.com/marioswc/plate",
     "demo": "",
-    "image": "plate-preview.png"
+    "image": "plate-preview.png",
+    "caseStudy": {
+      "tagline": "Cross-platform social fitness tracking app",
+      "overview": "A multiplatform mobile application inspired by Hevy, built so users can log workouts, browse exercises, and track training consistency across iOS and Android.",
+      "highlights": [
+        "Built with React Native for a unified cross-platform mobile experience.",
+        "Uses Supabase for user authentication, relational workout data, and backend persistence.",
+        "Integrates a public exercise REST API to search and explore structured exercise catalogs."
+      ],
+      "architecture": "Pairs a React Native client with Supabase as Backend-as-a-Service and an external exercise API, balancing fast iteration with relational data modeling."
+    }
   },
   {
+    "slug": "dsac",
     "title": "DSAC",
     "stack": ["Laravel", "MySQL"],
     "description": "Accounting management system featuring authentication, role management, appointment scheduling, PDF generation, email notifications, and document uploads.",
     "href": "https://github.com/marioswc/dsac",
     "demo": "",
-    "image": "dsac-preview.png"
+    "image": "dsac-preview.png",
+    "caseStudy": {
+      "tagline": "Full-stack accounting & client management system",
+      "overview": "A web platform built to organize accounting firm operations, streamlining client appointments, role-based workflows, and financial document management in one place.",
+      "highlights": [
+        "Authentication and role-based access control separating admin and client capabilities.",
+        "Appointment scheduling module integrated with automated email notifications.",
+        "On-demand PDF report generation and file uploads stored with MySQL relational tracking."
+      ],
+      "architecture": "Built on Laravel's MVC architecture with normalized MySQL schemas connecting users, roles, appointments, and uploaded documents."
+    }
   }
 ]

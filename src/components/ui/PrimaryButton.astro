@@ -6,7 +6,9 @@ interface Props {
   rel?: string;
   ariaLabel?: string;
   fullWidth?: boolean;
+  hidden?: boolean;
   class?: string;
+  [key: `data-${string}`]: string | boolean | undefined;
 }
 
 const {
@@ -17,6 +19,7 @@ const {
   ariaLabel,
   fullWidth = false,
   class: className = "",
+  ...rest
 } = Astro.props;
 
 const classes = [
@@ -30,11 +33,11 @@ const classes = [
 
 {
   href ? (
-    <a href={href} target={target} rel={rel} aria-label={ariaLabel} class={classes}>
+    <a href={href} target={target} rel={rel} aria-label={ariaLabel} class={classes} {...rest}>
       <slot />
     </a>
   ) : (
-    <button type={type} aria-label={ariaLabel} class={classes}>
+    <button type={type} aria-label={ariaLabel} class={classes} {...rest}>
       <slot />
     </button>
   )
