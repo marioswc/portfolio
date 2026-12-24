@@ -68,7 +68,7 @@ const dialogProjects = Object.fromEntries(
 
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {
-      projects.map(({ slug, title, stack, description, href, demo, image }) => {
+      projects.map(({ slug, title, stack, description, href, demo, image }, index) => {
         const resolvedImage = getImage(image);
         const externalLinks = [
           ...(href ? [{ label: "GitHub", url: href, isDemo: false }] : []),
@@ -92,9 +92,12 @@ const dialogProjects = Object.fromEntries(
                 <Image
                   src={resolvedImage}
                   alt={title}
-                  widths={[400, 800]}
-                  sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 320px"
-                  loading="lazy"
+                  width={800}
+                  height={533}
+                  widths={[320, 400, 640, 800]}
+                  sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc((100vw - 4.5rem) / 2), 310px"
+                  quality={75}
+                  loading={index < 3 ? "eager" : "lazy"}
                   draggable="false"
                   data-project-preview
                   class="h-full w-full object-cover object-center transition-transform duration-300 ease-linear group-hover:scale-[1.02]"

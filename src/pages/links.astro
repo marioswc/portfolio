@@ -85,7 +85,10 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
           alt="Mario Mendoza"
           width={80}
           height={80}
-          densities={[1, 2]}
+          widths={[80, 120, 160]}
+          sizes="(min-width: 640px) 80px, 72px"
+          quality={70}
+          fit="cover"
           priority
           draggable="false"
           class="h-full w-full object-cover"
