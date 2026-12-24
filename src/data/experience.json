@@ -1,11 +1,14 @@
 [
   {
-    "role": "Participant — NASA Space Hackathon",
+    "role": "NASA Space Hackathon",
+    "organization": "Participant",
     "period": "2026",
-    "description": "Developed health monitoring software for astronauts on space missions."
+    "description": "Built health monitoring software for astronauts on space missions."
   },
   {
-    "role": "B.S. in Computer Systems Engineering — ITM",
-    "period": "2022 — 2026"
+    "role": "B.S. in Computer Systems",
+    "organization": "Instituto Tecnológico de Mérida",
+    "period": "2022 — 2026",
+    "description": "Focused on software engineering, databases, and full-stack web apps."
   }
 ]
