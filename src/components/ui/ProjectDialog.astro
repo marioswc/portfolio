@@ -4,6 +4,7 @@ import PrimaryButton from "@/components/ui/PrimaryButton.astro";
 
 interface Props {
   id?: string;
+  closeLabel?: string;
   overviewHeading?: string;
   highlightsHeading?: string;
   architectureHeading?: string;
@@ -13,10 +14,11 @@ interface Props {
 
 const {
   id = "project-dialog",
+  closeLabel = "Close project details",
   overviewHeading = "Overview",
   highlightsHeading = "Key Highlights",
   architectureHeading = "Technical Notes",
-  liveDemoLabel = "Live Demo",
+  liveDemoLabel = "Demo",
   viewRepositoryLabel = "View Repository",
 } = Astro.props;
 const titleId = `${id}-title`;
@@ -42,7 +44,7 @@ const titleId = `${id}-title`;
       <button
         type="button"
         data-dialog-close
-        aria-label="Close project details"
+        aria-label={closeLabel}
         class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-bg text-muted transition duration-200 ease-linear hover:border-text/30 hover:text-text active:scale-[0.98]"
       >
         <svg

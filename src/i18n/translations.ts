@@ -82,8 +82,9 @@ export const translations = {
       title: "Featured projects",
       detailsLabel: "Details",
       githubLabel: "GitHub",
-      liveDemoLabel: "Live Demo",
+      liveDemoLabel: "Demo",
       viewRepositoryLabel: "View Repository",
+      closeDialogLabel: "Close project details",
       overviewHeading: "Overview",
       highlightsHeading: "Key Highlights",
       architectureHeading: "Technical Notes",
@@ -171,7 +172,7 @@ export const translations = {
       description:
         "Desarrollador de software en Yucatán, México, enfocado en backend, interfaces limpias y aplicaciones escalables.",
       statusText: "Disponible para trabajar",
-      primaryCta: { label: "Ver proyectos", href: "#projects" },
+      primaryCta: { label: "Ver Proyectos", href: "#projects" },
       secondaryCta: { label: "Contáctame", href: "#contact" },
     },
     techStack: {
@@ -183,6 +184,7 @@ export const translations = {
       githubLabel: "GitHub",
       liveDemoLabel: "Demo",
       viewRepositoryLabel: "Ver repositorio",
+      closeDialogLabel: "Cerrar detalles del proyecto",
       overviewHeading: "Resumen",
       highlightsHeading: "Aspectos clave",
       architectureHeading: "Notas técnicas",
@@ -308,14 +310,18 @@ const projectsEsBySlug: Record<
 
 const experienceEs: ExperienceItem[] = [
   {
-    role: "Participante — NASA Space Hackathon",
+    role: "NASA Space Hackathon",
+    organization: "Participante",
     period: "2026",
     description:
       "Desarrollo de software de monitoreo de salud para astronautas en misiones espaciales.",
   },
   {
-    role: "Ing. en Sistemas Computacionales — ITM",
+    role: "Ing. en Sistemas Computacionales",
+    organization: "Instituto Tecnológico de Mérida",
     period: "2022 — 2026",
+    description:
+      "Enfoque en ingeniería de software, bases de datos y desarrollo web full-stack.",
   },
 ];
 
