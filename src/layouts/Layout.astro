@@ -2,18 +2,20 @@
 import "@/styles/global.css";
 import { Font } from "astro:assets";
 import Seo, { type SeoProps } from "@/components/Seo.astro";
+import { resolveLocale } from "@/i18n/translations";
 
 type Props = SeoProps;
 
-const { title, description, noindex } = Astro.props;
+const { title, description, noindex, lang: propLang } = Astro.props;
+const lang = resolveLocale(propLang ?? Astro.currentLocale);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo title={title} description={description} noindex={noindex} />
+    <Seo title={title} description={description} noindex={noindex} lang={lang} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap.xml" />
     <Font cssVariable="--font-sora" preload />
@@ -45,6 +47,21 @@ const { title, description, noindex } = Astro.props;
         mq.addEventListener("change", () => {
           if (!getStored()) apply(null);
         });
+
+        try {
+          const savedY = sessionStorage.getItem("lang-scroll-y");
+          if (savedY !== null) {
+            sessionStorage.removeItem("lang-scroll-y");
+            const y = Number(savedY);
+            if (Number.isFinite(y) && y > 0) {
+              window.addEventListener(
+                "DOMContentLoaded",
+                () => window.scrollTo({ top: y, behavior: "instant" }),
+                { once: true },
+              );
+            }
+          }
+        } catch {}
       })();
     </script>
   </head>

@@ -1,4 +1,14 @@
 ---
+import { getTranslations, resolveLocale, type Locale } from "@/i18n/translations";
+
+interface Props {
+  locale?: Locale;
+  lazyLogo?: boolean;
+}
+
+const { lazyLogo = true } = Astro.props;
+const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
+const t = getTranslations(locale);
 const year = new Date().getFullYear();
 ---
 
@@ -7,7 +17,7 @@ const year = new Date().getFullYear();
     class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 py-6 sm:flex-row sm:px-6"
   >
     <small class="text-xs text-muted">
-      &copy; {year} All rights reserved.
+      &copy; {year} {t.footer.rights}
     </small>
     <small class="flex items-center gap-2 text-xs text-text">
       <img
@@ -15,6 +25,7 @@ const year = new Date().getFullYear();
         alt=""
         width="16"
         height="16"
+        loading={lazyLogo ? "lazy" : undefined}
         decoding="async"
         draggable="false"
         aria-hidden="true"

@@ -1,16 +1,24 @@
 ---
 interface Props {
+  lightLabel?: string;
+  darkLabel?: string;
   class?: string;
 }
 
-const { class: className = "" } = Astro.props;
+const {
+  lightLabel = "Switch to light mode",
+  darkLabel = "Switch to dark mode",
+  class: className = "",
+} = Astro.props;
 ---
 
 <button
   type="button"
   data-theme-toggle
-  aria-label="Toggle color theme"
-  title="Toggle color theme"
+  data-label-light={lightLabel}
+  data-label-dark={darkLabel}
+  aria-label={darkLabel}
+  title={darkLabel}
   class:list={[
     "relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-muted transition duration-200 ease-linear hover:bg-bg-header hover:text-text active:scale-[0.96] md:h-8 md:w-8",
     className,
@@ -70,8 +78,10 @@ const { class: className = "" } = Astro.props;
   };
 
   const syncThemeUi = (isDark: boolean) => {
-    const label = isDark ? "Switch to light mode" : "Switch to dark mode";
     toggles.forEach((btn) => {
+      const label = isDark
+        ? (btn.dataset.labelLight ?? "Switch to light mode")
+        : (btn.dataset.labelDark ?? "Switch to dark mode");
       btn.setAttribute("aria-label", label);
       btn.setAttribute("aria-pressed", String(isDark));
       btn.title = label;

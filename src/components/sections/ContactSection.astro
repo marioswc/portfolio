@@ -9,12 +9,20 @@ interface Props {
   title?: string;
   headlineTop?: string;
   headlineBottom?: string;
+  contactCta?: string;
+  sendEmailPrefix?: string;
   email?: string;
   copyLabel?: string;
   copiedLabel?: string;
+  resumeLabel?: string;
   resumeUrl?: string;
+  resumeFilename?: string;
+  resumeAriaLabel?: string;
+  socialLinksAria?: string;
   githubUrl?: string;
+  githubAriaLabel?: string;
   linkedinUrl?: string;
+  linkedinAriaLabel?: string;
 }
 
 const {
@@ -22,12 +30,20 @@ const {
   title = "Contact",
   headlineTop = "Let's build",
   headlineBottom = "something useful.",
+  contactCta = "Contact Me",
+  sendEmailPrefix = "Send email to",
   email = "mario.mendozac@icloud.com",
   copyLabel = "Copy email",
   copiedLabel = "Email copied",
-  resumeUrl = "/resume.pdf",
+  resumeLabel = "Download Resume",
+  resumeUrl = "/resumeEN.pdf",
+  resumeFilename = "Mario-Mendoza-Resume.pdf",
+  resumeAriaLabel = "Download Mario Mendoza resume (PDF)",
+  socialLinksAria = "Social links",
   githubUrl = "https://github.com/marioswc",
+  githubAriaLabel = "Mario Mendoza on GitHub (opens in a new tab)",
   linkedinUrl = "https://www.linkedin.com/in/marioswc/",
+  linkedinAriaLabel = "Mario Mendoza on LinkedIn (opens in a new tab)",
 } = Astro.props;
 ---
 
@@ -46,7 +62,7 @@ const {
       <div class="flex items-stretch gap-2">
         <PrimaryButton
           href={`mailto:${email}`}
-          ariaLabel={`Send email to ${email}`}
+          ariaLabel={`${sendEmailPrefix} ${email}`}
           class="flex-1"
         >
           <svg
@@ -63,7 +79,7 @@ const {
             <rect width="20" height="16" x="2" y="4" rx="2" />
             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
           </svg>
-          <span>Contact Me</span>
+          <span>{contactCta}</span>
         </PrimaryButton>
 
         <button
@@ -109,8 +125,8 @@ const {
 
       <SecondaryButton
         href={resumeUrl}
-        download="Mario-Mendoza-Resume.pdf"
-        ariaLabel="Download Mario Mendoza resume (PDF)"
+        download={resumeFilename}
+        ariaLabel={resumeAriaLabel}
         fullWidth
       >
         <svg
@@ -128,17 +144,17 @@ const {
           <polyline points="7 10 12 15 17 10" />
           <line x1="12" x2="12" y1="15" y2="3" />
         </svg>
-        <span>Download Resume</span>
+        <span>{resumeLabel}</span>
       </SecondaryButton>
     </div>
 
-    <ul class="mt-4 flex items-center justify-evenly gap-4 text-sm" aria-label="Social links">
+    <ul class="mt-4 flex items-center justify-evenly gap-4 text-sm" aria-label={socialLinksAria}>
       <li>
         <a
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer me"
-          aria-label="Mario Mendoza on GitHub (opens in a new tab)"
+          aria-label={githubAriaLabel}
           class="inline-flex items-center gap-2 text-text transition-opacity duration-200 ease-linear hover:opacity-70"
         >
           <GitHubIcon class="h-4 w-4" aria-hidden="true" />
@@ -150,7 +166,7 @@ const {
           href={linkedinUrl}
           target="_blank"
           rel="noopener noreferrer me"
-          aria-label="Mario Mendoza on LinkedIn (opens in a new tab)"
+          aria-label={linkedinAriaLabel}
           class="inline-flex items-center gap-2 text-text transition-opacity duration-200 ease-linear hover:opacity-70"
         >
           <LinkedInIcon class="h-4 w-4" aria-hidden="true" />

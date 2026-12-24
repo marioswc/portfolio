@@ -2,25 +2,36 @@
 import { getImage } from "astro:assets";
 import ogBanner from "@/assets/images/og-image.jpg";
 import portrait from "@/assets/images/mariospp.jpg";
+import {
+  getLocalizedPath,
+  getTranslations,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/translations";
 
 export interface SeoProps {
   title?: string;
   description?: string;
   noindex?: boolean;
+  lang?: Locale;
 }
 
-const defaultDescription =
-  "Software Developer and Computer Systems Engineering graduate building clean web and mobile apps with TypeScript, React, React Native, Node.js, and Laravel.";
-
 const {
-  title = "Mario Mendoza — Software Developer",
-  description = defaultDescription,
+  lang: propLang,
   noindex = false,
 } = Astro.props as SeoProps;
 
+const lang = resolveLocale(propLang ?? Astro.currentLocale);
+const t = getTranslations(lang);
+const defaultDescription = t.seo.description;
+const title = Astro.props.title ?? t.seo.title;
+const description = Astro.props.description ?? defaultDescription;
+
 const siteUrl = Astro.site ?? new URL("https://www.mariosdev.me");
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
-const isProfilePage = /^\/links\/?$/.test(Astro.url.pathname);
+const enUrl = new URL(getLocalizedPath(Astro.url.pathname, "en"), siteUrl).href;
+const esUrl = new URL(getLocalizedPath(Astro.url.pathname, "es"), siteUrl).href;
+const isProfilePage = /^(\/es)?\/links\/?$/.test(Astro.url.pathname);
 
 let ogImageUrl: string | undefined;
 let personImageUrl: string | undefined;
@@ -52,7 +63,7 @@ const jsonLd = !noindex
           "@id": `${siteUrl.origin}/#person`,
           name: "Mario Mendoza Cáceres",
           alternateName: ["Mario Mendoza", "@marioswc"],
-          jobTitle: "Software Developer",
+          jobTitle: lang === "es" ? "Desarrollador de Software" : "Software Developer",
           description: defaultDescription,
           url: siteUrl.href,
           email: "mailto:mario.mendozac@icloud.com",
@@ -92,10 +103,10 @@ const jsonLd = !noindex
         {
           "@type": "WebSite",
           "@id": `${siteUrl.origin}/#website`,
-          name: "Mario Mendoza — Portfolio",
+          name: t.seo.siteName,
           url: siteUrl.href,
           description: defaultDescription,
-          inLanguage: "en",
+          inLanguage: ["en", "es"],
           author: {
             "@id": `${siteUrl.origin}/#person`,
           },
@@ -106,7 +117,7 @@ const jsonLd = !noindex
           url: canonicalUrl,
           name: title,
           description,
-          inLanguage: "en",
+          inLanguage: lang,
           isPartOf: {
             "@id": `${siteUrl.origin}/#website`,
           },
@@ -129,11 +140,14 @@ const jsonLd = !noindex
   !noindex && (
     <>
       <link rel="canonical" href={canonicalUrl} />
+      <link rel="alternate" hreflang="en" href={enUrl} />
+      <link rel="alternate" hreflang="es" href={esUrl} />
+      <link rel="alternate" hreflang="x-default" href={enUrl} />
 
       <!-- Open Graph -->
       <meta property="og:type" content={isProfilePage ? "profile" : "website"} />
       <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:site_name" content="Mario Mendoza — Portfolio" />
+      <meta property="og:site_name" content={t.seo.siteName} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       {ogImageUrl && (
@@ -141,10 +155,11 @@ const jsonLd = !noindex
           <meta property="og:image" content={ogImageUrl} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content="Mario Mendoza — Software Developer portfolio preview" />
+          <meta property="og:image:alt" content={t.seo.ogImageAlt} />
         </>
       )}
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={t.ogLocale} />
+      <meta property="og:locale:alternate" content={t.ogLocaleAlternate} />
 
       <!-- Twitter / X -->
       <meta name="twitter:card" content="summary_large_image" />
@@ -153,7 +168,7 @@ const jsonLd = !noindex
       {ogImageUrl && (
         <>
           <meta name="twitter:image" content={ogImageUrl} />
-          <meta name="twitter:image:alt" content="Mario Mendoza — Software Developer portfolio preview" />
+          <meta name="twitter:image:alt" content={t.seo.ogImageAlt} />
         </>
       )}
 

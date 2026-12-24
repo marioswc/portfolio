@@ -4,9 +4,12 @@
 
 ## Main
 
-- [Portfolio](https://www.mariosdev.me/): Personal developer portfolio showcasing featured projects, tech stack, and contact links.
-- [Links](https://www.mariosdev.me/links/): Quick-access hub with Mario Mendoza's portfolio, downloadable resume, social profiles, and contact link.
-- [Resume (PDF)](https://www.mariosdev.me/resume.pdf): Downloadable curriculum vitae for Mario Mendoza Cáceres.
+- [Portfolio (EN)](https://www.mariosdev.me/): Personal developer portfolio showcasing featured projects, tech stack, and contact links.
+- [Portfolio (ES)](https://www.mariosdev.me/es/): Versión en español del portafolio de Mario Mendoza.
+- [Links (EN)](https://www.mariosdev.me/links/): Quick-access hub with Mario Mendoza's portfolio, downloadable resume, social profiles, and contact link.
+- [Links (ES)](https://www.mariosdev.me/es/links/): Centro de enlaces rápidos en español.
+- [Resume EN (PDF)](https://www.mariosdev.me/resumeEN.pdf): Downloadable curriculum vitae in English for Mario Mendoza Cáceres.
+- [Resume ES (PDF)](https://www.mariosdev.me/resumeES.pdf): Currículum vítae descargable en español de Mario Mendoza Cáceres.
 
 ## Projects
 

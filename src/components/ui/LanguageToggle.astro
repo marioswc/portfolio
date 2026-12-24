@@ -1,0 +1,45 @@
+---
+import {
+  getLocalizedPath,
+  getTranslations,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/translations";
+
+interface Props {
+  locale?: Locale;
+  class?: string;
+}
+
+const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
+const targetLocale: Locale = locale === "en" ? "es" : "en";
+const targetHref = getLocalizedPath(Astro.url.pathname, targetLocale);
+const t = getTranslations(locale);
+const { class: className = "" } = Astro.props;
+---
+
+<a
+  href={targetHref}
+  hreflang={targetLocale}
+  data-lang-toggle
+  aria-label={t.header.languageSwitchLabel}
+  title={t.header.languageSwitchLabel}
+  class:list={[
+    "inline-flex h-9 min-w-8 cursor-pointer items-center justify-center rounded-md px-1.5 font-display text-xs font-semibold tracking-wide text-muted transition duration-200 ease-linear hover:bg-bg-header hover:text-text active:scale-[0.96] md:h-8",
+    className,
+  ]}
+>
+  {t.header.languageCode}
+</a>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("[data-lang-toggle]").forEach((link) => {
+    link.addEventListener("click", () => {
+      try {
+        sessionStorage.setItem("lang-scroll-y", String(window.scrollY));
+      } catch {
+        // Ignore storage denial
+      }
+    });
+  });
+</script>
