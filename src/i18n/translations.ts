@@ -12,15 +12,25 @@ export function resolveLocale(locale?: string): Locale {
   return locale === "es" ? "es" : "en";
 }
 
+const localizedRoutes = new Set(["/", "/links/"]);
+
 export function getLocalizedPath(pathname: string, targetLocale: Locale): string {
   const cleanPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
   const withoutLocale = cleanPath.replace(/^\/es(?=\/|$)/, "") || "/";
+  const normalized =
+    withoutLocale === "/"
+      ? "/"
+      : withoutLocale.endsWith("/")
+        ? withoutLocale
+        : `${withoutLocale}/`;
+
+  const safePath = localizedRoutes.has(normalized) ? normalized : "/";
 
   if (targetLocale === "es") {
-    return withoutLocale === "/" ? "/es/" : `/es${withoutLocale.endsWith("/") ? withoutLocale : `${withoutLocale}/`}`;
+    return safePath === "/" ? "/es/" : `/es${safePath}`;
   }
 
-  return withoutLocale === "/" ? "/" : withoutLocale.endsWith("/") ? withoutLocale : `${withoutLocale}/`;
+  return safePath;
 }
 
 export const translations = {
@@ -37,9 +47,6 @@ export const translations = {
       linksTitle: "Links — Mario Mendoza",
       linksDescription:
         "Quick links to Mario Mendoza's portfolio, resume, social profiles, and contact details.",
-      notFoundTitle: "Page not found — Mario Mendoza",
-      notFoundDescription:
-        "The page you're looking for doesn't exist or may have been moved.",
     },
     header: {
       homeHref: "/#home",
@@ -125,14 +132,6 @@ export const translations = {
       newTabSuffix: "(opens in a new tab)",
       links: baseLinks.links,
     },
-    notFound: {
-      badge: "Error 404",
-      title: "Page not found.",
-      description:
-        "The page you're looking for doesn't exist or may have been moved.",
-      homeCta: { label: "Back to Home", href: "/" },
-      projectsCta: { label: "View Projects", href: "/#projects" },
-    },
   },
   es: {
     lang: "es" as Locale,
@@ -147,9 +146,6 @@ export const translations = {
       linksTitle: "Enlaces — Mario Mendoza",
       linksDescription:
         "Enlaces rápidos al portafolio, currículum, perfiles sociales y contacto de Mario Mendoza.",
-      notFoundTitle: "Página no encontrada — Mario Mendoza",
-      notFoundDescription:
-        "La página que buscas no existe o pudo haber sido movida.",
     },
     header: {
       homeHref: "/es/#home",
@@ -252,14 +248,6 @@ export const translations = {
           icon: "mail",
         },
       ],
-    },
-    notFound: {
-      badge: "Error 404",
-      title: "Página no encontrada.",
-      description:
-        "La página que buscas no existe o pudo haber sido movida.",
-      homeCta: { label: "Volver al inicio", href: "/es/" },
-      projectsCta: { label: "Ver proyectos", href: "/es/#projects" },
     },
   },
 } as const;

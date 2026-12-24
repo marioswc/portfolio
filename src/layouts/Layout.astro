@@ -15,51 +15,53 @@ const lang = resolveLocale(propLang ?? Astro.currentLocale);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo title={title} description={description} noindex={noindex} lang={lang} />
+    <Seo
+      title={title}
+      description={description}
+      noindex={noindex}
+      lang={lang}
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap.xml" />
     <Font cssVariable="--font-sora" preload />
     <Font cssVariable="--font-roboto" preload />
     <script is:inline>
       (() => {
-        const root = document.documentElement;
-        const mq = window.matchMedia("(prefers-color-scheme: dark)");
-        const meta = document.querySelector('meta[name="theme-color"]');
-        const getStored = () => {
-          try {
-            return localStorage.getItem("theme");
-          } catch {
-            return null;
-          }
-        };
-        const apply = (stored) => {
-          const isDark = stored === "dark" || (stored !== "light" && mq.matches);
-          root.classList.toggle("dark", isDark);
-          if (meta) {
-            const color = isDark ? meta.dataset.dark : meta.dataset.light;
-            if (color) meta.setAttribute("content", color);
-          }
-        };
-        apply(getStored());
-        window.addEventListener("storage", (e) => {
-          if (e.key === "theme") apply(e.newValue);
+        const r = document.documentElement,
+          m = matchMedia("(prefers-color-scheme: dark)"),
+          t = document.querySelector('meta[name="theme-color"]'),
+          g = () => {
+            try {
+              return localStorage.getItem("theme");
+            } catch {
+              return null;
+            }
+          },
+          a = (s) => {
+            const d = s === "dark" || (s !== "light" && m.matches);
+            r.classList.toggle("dark", d);
+            const c = t && (d ? t.dataset.dark : t.dataset.light);
+            if (c) t.setAttribute("content", c);
+            dispatchEvent(new CustomEvent("themechange", { detail: d }));
+          };
+        a(g());
+        addEventListener("storage", (e) => {
+          if (e.key === "theme") a(e.newValue);
         });
-        mq.addEventListener("change", () => {
-          if (!getStored()) apply(null);
+        m.addEventListener("change", () => {
+          if (!g()) a(null);
         });
-
         try {
-          const savedY = sessionStorage.getItem("lang-scroll-y");
-          if (savedY !== null) {
+          const y = sessionStorage.getItem("lang-scroll-y");
+          if (y !== null) {
             sessionStorage.removeItem("lang-scroll-y");
-            const y = Number(savedY);
-            if (Number.isFinite(y) && y > 0) {
-              window.addEventListener(
+            const n = Number(y);
+            if (Number.isFinite(n) && n > 0)
+              addEventListener(
                 "DOMContentLoaded",
-                () => window.scrollTo({ top: y, behavior: "instant" }),
+                () => scrollTo({ top: n, behavior: "instant" }),
                 { once: true },
               );
-            }
           }
         } catch {}
       })();
