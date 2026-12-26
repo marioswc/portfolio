@@ -2,22 +2,70 @@
 import "@/styles/global.css";
 import { Font } from "astro:assets";
 import Seo, { type SeoProps } from "@/components/Seo.astro";
+import { resolveLocale } from "@/i18n/translations";
 
 type Props = SeoProps;
 
-const { title, description, noindex } = Astro.props;
+const { title, description, noindex, lang: propLang } = Astro.props;
+const lang = resolveLocale(propLang ?? Astro.currentLocale);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo title={title} description={description} noindex={noindex} />
+    <Seo
+      title={title}
+      description={description}
+      noindex={noindex}
+      lang={lang}
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap.xml" />
     <Font cssVariable="--font-sora" preload />
     <Font cssVariable="--font-roboto" preload />
+    <script is:inline>
+      (() => {
+        const r = document.documentElement,
+          m = matchMedia("(prefers-color-scheme: dark)"),
+          t = document.querySelector('meta[name="theme-color"]'),
+          g = () => {
+            try {
+              return localStorage.getItem("theme");
+            } catch {
+              return null;
+            }
+          },
+          a = (s) => {
+            const d = s === "dark" || (s !== "light" && m.matches);
+            r.classList.toggle("dark", d);
+            const c = t && (d ? t.dataset.dark : t.dataset.light);
+            if (c) t.setAttribute("content", c);
+            dispatchEvent(new CustomEvent("themechange", { detail: d }));
+          };
+        a(g());
+        addEventListener("storage", (e) => {
+          if (e.key === "theme") a(e.newValue);
+        });
+        m.addEventListener("change", () => {
+          if (!g()) a(null);
+        });
+        try {
+          const y = sessionStorage.getItem("lang-scroll-y");
+          if (y !== null) {
+            sessionStorage.removeItem("lang-scroll-y");
+            const n = Number(y);
+            if (Number.isFinite(n) && n > 0)
+              addEventListener(
+                "DOMContentLoaded",
+                () => scrollTo({ top: n, behavior: "instant" }),
+                { once: true },
+              );
+          }
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <slot />

@@ -1,21 +1,33 @@
 # Mario Mendoza Cáceres
 
-> Software Developer from Yucatán, México, focused on backend systems, clean interfaces, and scalable applications. Computer Systems Engineering graduate from Instituto Tecnológico de Mérida (2022–2026).
+> Full-stack developer based in Mexico City, focused on clean interfaces and scalable backend systems. Computer Systems Engineering graduate from Instituto Tecnológico de Mérida (2022–2026).
 
 ## Main
 
-- [Portfolio](https://www.mariosdev.me/): Personal developer portfolio showcasing featured projects, tech stack, and contact links.
-- [Resume (PDF)](https://www.mariosdev.me/resume.pdf): Downloadable curriculum vitae for Mario Mendoza Cáceres.
+- [Portfolio (EN)](https://www.mariosdev.me/): Personal developer portfolio showcasing featured projects, tech stack, and contact links.
+- [Portfolio (ES)](https://www.mariosdev.me/es/): Versión en español del portafolio de Mario Mendoza.
+- [Links (EN)](https://www.mariosdev.me/links/): Quick-access hub with Mario Mendoza's portfolio, downloadable resume, social profiles, and contact link.
+- [Links (ES)](https://www.mariosdev.me/es/links/): Centro de enlaces rápidos en español.
+- [Resume EN (PDF)](https://www.mariosdev.me/resumeEN.pdf): Downloadable curriculum vitae in English for Mario Mendoza Cáceres.
+- [Resume ES (PDF)](https://www.mariosdev.me/resumeES.pdf): Currículum vítae descargable en español de Mario Mendoza Cáceres.
 
 ## Projects
 
-- [DailyQuo (Live Demo)](https://dailyquo.vercel.app/): Web application built with React that delivers a single inspirational quote for each day of the year using an external API.
-- [DailyQuo (GitHub)](https://github.com/marioswc/dailyquo): Source code for DailyQuo (`React`, `JavaScript`, `REST API`).
-- [Plate (GitHub)](https://github.com/marioswc/plate): Multiplatform social fitness app inspired by Hevy, built with `React Native`, `Supabase`, and a public exercise API.
-- [DSAC (GitHub)](https://github.com/marioswc/dsac): Accounting management system built with `Laravel` and `MySQL` featuring authentication, role management, appointment scheduling, PDF generation, email notifications, and document uploads.
+- [NutriShop (Demo)](https://frontend-three-inky-79.vercel.app/): Live frontend deployment of NutriShop, a full-stack sports nutrition storefront with server-side filtering, persistent cart with stock limits, and WCAG 2.1 AAA UI.
+- [NutriShop (GitHub)](https://github.com/marioswc/nutrishop): Source code for NutriShop (`React 19`, `Tailwind CSS v4`, `Express 5`, `PostgreSQL`, `Zod`), featuring a 13-endpoint layered REST API, 46 automated tests, and GitHub Actions CI.
+- [Plate (GitHub)](https://github.com/marioswc/plate): Multiplatform workout-tracking mobile app inspired by Hevy, built with `React Native`, `Supabase`, and a public exercise API.
+- [DailyQuo (Demo)](https://dailyquo.vercel.app/): Responsive web application built with `React`, `JavaScript`, and `Tailwind CSS` delivering a daily inspirational quote with `localStorage` caching, custom hooks, and clipboard copy.
+- [DailyQuo (GitHub)](https://github.com/marioswc/dailyquo): Source code for DailyQuo (`React`, `JavaScript`, `Tailwind CSS`, `REST API`).
+
+## Journey
+
+- NASA Space Apps Challenge (Nov 2026): Collaborated in a 5-person team to design a health-monitoring software concept for long-duration space missions.
+- Freelance Web Developer (2024–2026): Designed, built, and deployed a corporate website featuring category filtering, SEO metadata, and responsive layouts.
 
 ## Profiles & Contact
 
 - [GitHub](https://github.com/marioswc): Open-source repositories and personal projects by `@marioswc`.
 - [LinkedIn](https://www.linkedin.com/in/marioswc/): Professional profile for Mario Mendoza Cáceres.
+- [YouTube](https://www.youtube.com/@marioswc/): YouTube channel by `@marioswc`.
+- [Instagram](https://www.instagram.com/mariosflx/): Instagram profile (`@mariosflx`).
 - [Email](mailto:mario.mendozac@icloud.com): Direct contact email (`mario.mendozac@icloud.com`).

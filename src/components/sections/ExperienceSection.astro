@@ -1,7 +1,9 @@
 ---
 export interface ExperienceItem {
   role: string;
+  organization?: string;
   period: string;
+  description?: string;
 }
 
 interface Props {
@@ -16,16 +18,23 @@ const { title = "Journey", items } = Astro.props;
   <h2 id="experience-heading" class="mb-4 font-display text-base font-semibold text-text">
     {title}
   </h2>
-  <ol class="relative space-y-5 before:absolute before:bottom-1 before:left-[3.5px] before:top-2.5 before:w-px before:bg-border">
+  <ol class="relative">
     {
-      items.map(({ role, period }) => (
-        <li class="relative pl-5">
+      items.map(({ role, organization, period, description }) => (
+        <li class="relative pb-6 pl-5 last:pb-0 before:absolute before:left-[3.5px] before:top-2.5 before:-bottom-2.5 before:w-px before:bg-border last:before:hidden">
           <span
-            class="absolute left-0 top-1.5 h-2 w-2 rounded-full border border-border-dot bg-bg-dot"
+            class="absolute left-0 top-1.5 z-10 h-2 w-2 rounded-full border border-border-dot bg-bg-dot"
             aria-hidden="true"
           ></span>
-          <h3 class="font-sans text-sm font-medium text-text">{role}</h3>
-          <time class="mt-0.5 block text-xs text-muted">{period}</time>
+          <h3 class="font-sans text-sm font-medium leading-snug text-text">{role}</h3>
+          <p class="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted">
+            {organization && <span>{organization}</span>}
+            {organization && <span aria-hidden="true">·</span>}
+            <time class="tabular-nums">{period}</time>
+          </p>
+          {description && (
+            <p class="mt-1.5 text-xs leading-relaxed text-muted">{description}</p>
+          )}
         </li>
       ))
     }

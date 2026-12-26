@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-:root {
+@custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+    color-scheme: light;
     --bg: #ffffff;
     --bg-header: #f8f9fa;
     --border: #e5e7eb;
@@ -9,8 +11,29 @@
     --border-dot: #101010;
     --text: #101010;
     --text-secondary: #ffffff;
-    --muted: #55605A;
-    --status: #10b981;
+    --muted: #4b554f;
+    --status: #059669;
+    --status-bg: #ecfdf5;
+    --status-border: rgb(5 150 105 / 0.55);
+    --status-inverted: #34d399;
+    --backdrop: rgb(16 16 16 / 0.35);
+}
+
+:root.dark {
+    color-scheme: dark;
+    --bg: #0c0d0e;
+    --bg-header: #141618;
+    --border: #26292c;
+    --bg-dot: #f3f4f6;
+    --border-dot: #f3f4f6;
+    --text: #f3f4f6;
+    --text-secondary: #0c0d0e;
+    --muted: #9ca3a0;
+    --status: #34d399;
+    --status-bg: #0f241d;
+    --status-border: rgb(52 211 153 / 0.55);
+    --status-inverted: #059669;
+    --backdrop: rgb(0 0 0 / 0.65);
 }
 
 @theme inline {
@@ -25,11 +48,31 @@
     --color-text-secondary: var(--text-secondary);
     --color-muted: var(--muted);
     --color-status: var(--status);
+    --color-status-bg: var(--status-bg);
+    --color-status-border: var(--status-border);
+    --color-status-inverted: var(--status-inverted);
 }
 
 @layer base {
     html {
         scroll-behavior: smooth;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 200ms;
+        animation-timing-function: linear;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+        }
     }
 
     body {

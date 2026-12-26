@@ -1,6 +1,14 @@
 [
   {
-    "role": "B.S. in Computer Systems Engineering — ITM",
-    "period": "2022 — 2026"
+    "role": "NASA Space Apps Challenge",
+    "organization": "Hackathon",
+    "period": "Nov 2026",
+    "description": "Collaborated in a 5-person team to design a health-monitoring software concept for long-duration space missions."
+  },
+  {
+    "role": "Freelance Web Developer",
+    "organization": "Independent",
+    "period": "2024 — 2026",
+    "description": "Designed, built, and deployed a corporate website with category filtering, SEO metadata, and responsive layouts."
   }
 ]

@@ -1,74 +1,154 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import ProjectDialog from "@/components/ui/ProjectDialog.astro";
+import { getTranslations, resolveLocale, type Locale } from "@/i18n/translations";
+
+export interface ProjectCaseStudy {
+  tagline: string;
+  overview: string;
+  highlights: string[];
+  architecture?: string;
+}
 
 export interface ProjectItem {
+  slug: string;
   title: string;
-  stack: string | string[];
+  stack: string[];
   description: string;
   href: string;
   demo?: string;
   image?: string;
+  caseStudy?: ProjectCaseStudy;
 }
 
 interface Props {
   id?: string;
   title?: string;
+  locale?: Locale;
   projects: ProjectItem[];
 }
 
-const { id = "projects", title = "Featured projects", projects } = Astro.props;
+const { id = "projects", projects } = Astro.props;
+const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
+const pt = getTranslations(locale).projects;
+const title = Astro.props.title ?? pt.title;
+const dialogId = `${id}-dialog`;
 
 const projectImages = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/assets/images/*.{png,jpg,jpeg,webp,avif}",
+  "/src/assets/images/projects/*.{png,jpg,jpeg,webp,avif}",
   { eager: true },
 );
 
 const getImage = (image?: string) =>
-  image ? projectImages[`/src/assets/images/${image.replace(/^(\/src\/assets\/images\/|\.?\/)/, "")}`]?.default : undefined;
+  image ? projectImages[`/src/assets/images/projects/${image}`]?.default : undefined;
+
+const dialogPayload = {
+  labels: {
+    closePrefix: pt.closeDetailsPrefix,
+    closeSuffix: pt.closeDetailsSuffix,
+    previewSuffix: pt.previewSuffix,
+    technologiesPrefix: pt.technologiesPrefix,
+    openDemoPrefix: pt.openDemoPrefix,
+    openRepoPrefix: pt.openRepoPrefix,
+    openRepoSuffix: pt.openRepoSuffix,
+    newTabSuffix: pt.newTabSuffix,
+  },
+  projects: Object.fromEntries(
+    projects.map(({ slug, title, stack, description, href, demo, caseStudy }) => [
+      slug,
+      {
+        title,
+        stack,
+        overview: caseStudy?.overview ?? description,
+        tagline: caseStudy?.tagline ?? "",
+        highlights: caseStudy?.highlights ?? [],
+        architecture: caseStudy?.architecture ?? "",
+        href,
+        demo: demo ?? "",
+      },
+    ]),
+  ),
+};
 ---
 
-<section id={id} aria-labelledby="projects-heading" class="scroll-mt-20 py-10">
+<section
+  id={id}
+  aria-labelledby="projects-heading"
+  data-projects-section
+  data-dialog-id={dialogId}
+  class="scroll-mt-20 py-10"
+>
   <h2 id="projects-heading" class="mb-6 font-display text-lg font-semibold tracking-tight text-text">
     {title}
   </h2>
 
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {
-      projects.map(({ title, stack, description, href, demo, image }) => {
+      projects.map(({ slug, title, stack, description, href, demo, image }, index) => {
         const resolvedImage = getImage(image);
-        const stackItems = Array.isArray(stack) ? stack : stack ? [stack] : [];
-        const links = [
-          ...(href ? [{ label: "View Project", url: href, isDemo: false }] : []),
-          ...(demo ? [{ label: "Live Demo", url: demo, isDemo: true }] : []),
+        const externalLinks = [
+          ...(href ? [{ label: pt.githubLabel, url: href, isDemo: false }] : []),
+          ...(demo ? [{ label: pt.liveDemoLabel, url: demo, isDemo: true }] : []),
         ];
+        const openCaseStudyAria = [pt.openCaseStudyPrefix, title, pt.openCaseStudySuffix]
+          .filter(Boolean)
+          .join(" ");
 
         return (
-          <article class="group flex flex-col overflow-hidden rounded-xl border border-border bg-bg transition-colors hover:border-text/30">
-            {resolvedImage && (
-              <div class="aspect-3/2 overflow-hidden border-b border-border bg-bg-header">
+          <article
+            data-project-card={slug}
+            class="group flex flex-col overflow-hidden rounded-xl border border-border bg-bg transition-colors duration-200 ease-linear hover:border-text/30"
+          >
+            {resolvedImage ? (
+              <button
+                type="button"
+                data-project-open={slug}
+                aria-haspopup="dialog"
+                aria-controls={dialogId}
+                aria-label={openCaseStudyAria}
+                class="aspect-3/2 w-full cursor-pointer overflow-hidden border-b border-border bg-bg-header text-left"
+              >
                 <Image
                   src={resolvedImage}
                   alt={title}
-                  widths={[400, 800]}
-                  sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 320px"
-                  loading="eager"
+                  width={800}
+                  height={533}
+                  widths={[320, 400, 640, 800]}
+                  sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc((100vw - 4.5rem) / 2), 310px"
+                  quality={75}
+                  loading={index < 3 ? "eager" : "lazy"}
                   draggable="false"
-                  class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                  data-project-preview
+                  class="h-full w-full object-cover object-center transition-transform duration-300 ease-linear group-hover:scale-[1.02]"
                 />
-              </div>
+              </button>
+            ) : (
+              <button
+                type="button"
+                data-project-open={slug}
+                aria-haspopup="dialog"
+                aria-controls={dialogId}
+                aria-label={openCaseStudyAria}
+                class="flex aspect-3/2 w-full cursor-pointer flex-col items-center justify-center gap-1 border-b border-border bg-bg-header px-4 text-center transition-colors duration-200 ease-linear hover:bg-bg"
+              >
+                <span class="font-display text-sm font-semibold tracking-tight text-text">
+                  {title}
+                </span>
+                <span class="text-xs text-muted">{pt.previewPendingLabel}</span>
+              </button>
             )}
 
             <div class="flex flex-1 flex-col p-5">
               <h3 class="font-display text-xs font-semibold uppercase tracking-wider text-text">
                 {title}
               </h3>
-              {stackItems.length > 0 && (
+              {stack.length > 0 && (
                 <ul
                   class="mt-2.5 flex flex-wrap gap-1.5"
-                  aria-label={`Technologies used in ${title}`}
+                  aria-label={`${pt.technologiesPrefix} ${title}`}
                 >
-                  {stackItems.map((tech) => (
+                  {stack.map((tech) => (
                     <li class="rounded-md border border-border bg-bg-header px-2 py-0.5 text-xs text-muted">
                       {tech}
                     </li>
@@ -79,40 +159,305 @@ const getImage = (image?: string) =>
                 {description}
               </p>
 
-              {links.length > 0 && (
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 text-xs font-medium">
-                  {links.map(({ label, url, isDemo }) => (
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${label}: ${title}`}
-                      class="inline-flex items-center gap-1 text-text transition-opacity hover:opacity-75"
-                    >
-                      {isDemo && <span class="h-1.5 w-1.5 rounded-full bg-status" aria-hidden="true" />}
-                      <span>{label}</span>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-border pt-3 text-xs font-medium">
+                <button
+                  type="button"
+                  data-project-open={slug}
+                  aria-haspopup="dialog"
+                  aria-controls={dialogId}
+                  aria-label={`${pt.readDetailsPrefix} ${title}`}
+                  class="group/btn inline-flex cursor-pointer items-center gap-1 text-text transition-opacity duration-200 ease-linear hover:opacity-75"
+                >
+                  <span>{pt.detailsLabel}</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="h-3.5 w-3.5 transition-transform duration-200 ease-linear group-hover/btn:translate-x-0.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+
+                {externalLinks.length > 0 && (
+                  <div class="flex flex-wrap items-center gap-3">
+                    {externalLinks.map(({ label, url, isDemo }) => (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${label}: ${title}`}
+                        class="group/link inline-flex items-center gap-1 text-muted transition-colors duration-200 ease-linear hover:text-text"
                       >
-                        <path d="M7 17 17 7" />
-                        <path d="M7 7h10v10" />
-                      </svg>
-                    </a>
-                  ))}
-                </div>
-              )}
+                        {isDemo && <span class="h-1.5 w-1.5 rounded-full bg-status" aria-hidden="true" />}
+                        <span>{label}</span>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="h-3.5 w-3.5 transition-transform duration-200 ease-linear group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                          aria-hidden="true"
+                        >
+                          <path d="M7 17 17 7" />
+                          <path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </article>
         );
       })
     }
   </div>
+
+  <ProjectDialog
+    id={dialogId}
+    closeLabel={pt.closeDialogLabel}
+    overviewHeading={pt.overviewHeading}
+    highlightsHeading={pt.highlightsHeading}
+    architectureHeading={pt.architectureHeading}
+    liveDemoLabel={pt.liveDemoLabel}
+    viewRepositoryLabel={pt.viewRepositoryLabel}
+  />
+
+  <script
+    is:inline
+    type="application/json"
+    data-projects-data
+    set:html={JSON.stringify(dialogPayload)}
+  />
 </section>
+
+<script>
+  interface DialogProjectData {
+    title: string;
+    stack: string[];
+    overview: string;
+    tagline: string;
+    highlights: string[];
+    architecture: string;
+    href: string;
+    demo: string;
+  }
+
+  interface DialogLabels {
+    closePrefix: string;
+    closeSuffix: string;
+    previewSuffix: string;
+    technologiesPrefix: string;
+    openDemoPrefix: string;
+    openRepoPrefix: string;
+    openRepoSuffix: string;
+    newTabSuffix: string;
+  }
+
+  interface DialogPayload {
+    labels: DialogLabels;
+    projects: Record<string, DialogProjectData>;
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-projects-section]").forEach((section) => {
+    const dialogId = section.dataset.dialogId;
+    const dialog = dialogId
+      ? (document.getElementById(dialogId) as HTMLDialogElement | null)
+      : null;
+    const dataScript = section.querySelector<HTMLScriptElement>("[data-projects-data]");
+
+    if (!dialog || !dataScript?.textContent) return;
+
+    let payload: DialogPayload;
+    try {
+      payload = JSON.parse(dataScript.textContent);
+    } catch {
+      return;
+    }
+
+    const { labels, projects: projectsMap } = payload;
+
+    const titleEl = dialog.querySelector<HTMLElement>("[data-dialog-title]");
+    const taglineEl = dialog.querySelector<HTMLElement>("[data-dialog-tagline]");
+    const closeBtn = dialog.querySelector<HTMLButtonElement>("[data-dialog-close]");
+    const bodyEl = dialog.querySelector<HTMLElement>("[data-dialog-body]");
+    const mediaEl = dialog.querySelector<HTMLElement>("[data-dialog-media]");
+    const stackEl = dialog.querySelector<HTMLUListElement>("[data-dialog-stack]");
+    const overviewEl = dialog.querySelector<HTMLElement>("[data-dialog-overview]");
+    const highlightsSection = dialog.querySelector<HTMLElement>("[data-dialog-highlights-section]");
+    const highlightsEl = dialog.querySelector<HTMLUListElement>("[data-dialog-highlights]");
+    const archSection = dialog.querySelector<HTMLElement>("[data-dialog-architecture-section]");
+    const archEl = dialog.querySelector<HTMLElement>("[data-dialog-architecture]");
+    const demoEl = dialog.querySelector<HTMLAnchorElement>("[data-dialog-demo]");
+    const repoEl = dialog.querySelector<HTMLAnchorElement>("[data-dialog-repo]");
+
+    let unlockFrame = 0;
+
+    const lockScroll = () => {
+      cancelAnimationFrame(unlockFrame);
+      if (document.documentElement.style.overflow === "hidden") return;
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+      document.documentElement.style.overflow = "hidden";
+    };
+
+    const unlockScroll = () => {
+      cancelAnimationFrame(unlockFrame);
+      const release = () => {
+        if (dialog.open) return;
+        document.documentElement.style.overflow = "";
+        document.body.style.paddingRight = "";
+      };
+
+      // Wait until the close transition finishes so the scrollbar doesn't shift the dialog mid-fade
+      unlockFrame = requestAnimationFrame(() => {
+        if (dialog.open) return;
+        const animations = dialog.getAnimations();
+        if (animations.length === 0) {
+          release();
+          return;
+        }
+        Promise.allSettled(animations.map((animation) => animation.finished)).then(release);
+      });
+    };
+
+    const populateDialog = (slug: string) => {
+      const project = projectsMap[slug];
+      if (!project) return false;
+
+      if (titleEl) titleEl.textContent = project.title;
+      if (closeBtn) {
+        const closeLabel = [labels.closePrefix, project.title, labels.closeSuffix]
+          .filter(Boolean)
+          .join(" ");
+        closeBtn.setAttribute("aria-label", closeLabel);
+      }
+
+      if (taglineEl) {
+        taglineEl.textContent = project.tagline;
+        taglineEl.hidden = !project.tagline;
+      }
+
+      if (mediaEl) {
+        const cardImg = section.querySelector<HTMLImageElement>(
+          `[data-project-card="${CSS.escape(slug)}"] [data-project-preview]`,
+        );
+        if (cardImg) {
+          const img = cardImg.cloneNode(false) as HTMLImageElement;
+          img.removeAttribute("data-project-preview");
+          img.sizes = "(max-width: 672px) calc(100vw - 4.5rem), 624px";
+          img.loading = "eager";
+          img.fetchPriority = "high";
+          img.alt = `${project.title} ${labels.previewSuffix}`;
+          img.className = "h-full w-full object-cover object-center";
+          mediaEl.replaceChildren(img);
+          mediaEl.hidden = false;
+        } else {
+          mediaEl.replaceChildren();
+          mediaEl.hidden = true;
+        }
+      }
+
+      if (stackEl) {
+        stackEl.replaceChildren(
+          ...project.stack.map((tech) => {
+            const li = document.createElement("li");
+            li.className = "rounded-md border border-border bg-bg-header px-2.5 py-0.5 text-xs text-muted";
+            li.textContent = tech;
+            return li;
+          }),
+        );
+        stackEl.setAttribute("aria-label", `${labels.technologiesPrefix} ${project.title}`);
+        stackEl.hidden = project.stack.length === 0;
+      }
+
+      if (overviewEl) overviewEl.textContent = project.overview;
+
+      if (highlightsSection && highlightsEl) {
+        highlightsEl.replaceChildren(
+          ...project.highlights.map((text) => {
+            const li = document.createElement("li");
+            li.className = "relative pl-4 text-sm leading-relaxed text-text";
+            const dot = document.createElement("span");
+            dot.className = "absolute left-0 top-[0.55rem] h-1.5 w-1.5 rounded-full bg-bg-dot";
+            dot.setAttribute("aria-hidden", "true");
+            li.append(dot, document.createTextNode(text));
+            return li;
+          }),
+        );
+        highlightsSection.hidden = project.highlights.length === 0;
+      }
+
+      if (archSection && archEl) {
+        archEl.textContent = project.architecture;
+        archSection.hidden = !project.architecture;
+      }
+
+      const hasDemo = Boolean(project.demo);
+      if (demoEl) {
+        demoEl.hidden = !hasDemo;
+        if (hasDemo) {
+          demoEl.href = project.demo;
+          demoEl.setAttribute(
+            "aria-label",
+            `${labels.openDemoPrefix} ${project.title} ${labels.newTabSuffix}`,
+          );
+        }
+      }
+
+      if (repoEl) {
+        const hasRepo = Boolean(project.href);
+        repoEl.hidden = !hasRepo;
+        if (hasRepo) {
+          repoEl.href = project.href;
+          repoEl.dataset.variant = hasDemo ? "secondary" : "primary";
+          repoEl.setAttribute(
+            "aria-label",
+            [labels.openRepoPrefix, project.title, labels.openRepoSuffix, labels.newTabSuffix]
+              .filter(Boolean)
+              .join(" "),
+          );
+        }
+      }
+
+      return true;
+    };
+
+    section.addEventListener("click", (e) => {
+      const trigger = (e.target as Element).closest<HTMLButtonElement>("[data-project-open]");
+      if (!trigger) return;
+      const slug = trigger.dataset.projectOpen;
+      if (!slug || dialog.open || !populateDialog(slug)) return;
+
+      lockScroll();
+      dialog.showModal();
+      bodyEl?.scrollTo(0, 0);
+    });
+
+    closeBtn?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", unlockScroll);
+
+    let clickedBackdrop = false;
+    dialog.addEventListener("pointerdown", (e) => {
+      clickedBackdrop = e.target === dialog;
+    });
+    dialog.addEventListener("click", (e) => {
+      if (clickedBackdrop && e.target === dialog) {
+        dialog.close();
+      }
+      clickedBackdrop = false;
+    });
+  });
+</script>

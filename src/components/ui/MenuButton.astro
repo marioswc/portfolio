@@ -14,7 +14,7 @@ const {
 } = Astro.props;
 
 const classes = [
-  "group inline-flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-md text-text transition-colors hover:bg-bg-header",
+  "group inline-flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-md border border-transparent text-text transition duration-200 ease-linear hover:border-text/30 hover:bg-bg-header active:scale-[0.98]",
   className,
 ]
   .filter(Boolean)
@@ -30,12 +30,12 @@ const classes = [
   class={classes}
 >
   <span
-    class="h-0.5 w-5 rounded-full bg-current transition-transform duration-200 group-aria-expanded:translate-y-2 group-aria-expanded:rotate-45"
+    class="h-0.5 w-5 rounded-full bg-current transition-transform duration-200 ease-linear group-aria-expanded:translate-y-2 group-aria-expanded:rotate-45"
   ></span>
   <span
-    class="h-0.5 w-5 rounded-full bg-current transition-opacity duration-200 group-aria-expanded:opacity-0"
+    class="h-0.5 w-5 rounded-full bg-current transition-opacity duration-200 ease-linear group-aria-expanded:opacity-0"
   ></span>
   <span
-    class="h-0.5 w-5 rounded-full bg-current transition-transform duration-200 group-aria-expanded:-translate-y-2 group-aria-expanded:-rotate-45"
+    class="h-0.5 w-5 rounded-full bg-current transition-transform duration-200 ease-linear group-aria-expanded:-translate-y-2 group-aria-expanded:-rotate-45"
   ></span>
 </button>

@@ -1,31 +1,57 @@
 ---
 import { getImage } from "astro:assets";
 import ogBanner from "@/assets/images/og-image.jpg";
+import portrait from "@/assets/images/mariospp.jpg";
+import {
+  getLocalizedPath,
+  getTranslations,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/translations";
 
 export interface SeoProps {
   title?: string;
   description?: string;
   noindex?: boolean;
+  lang?: Locale;
 }
 
 const {
-  title = "Mario Mendoza — Software Developer",
-  description = "Software Developer and Computer Systems Engineering graduate building clean web and mobile apps with TypeScript, React, React Native, Node.js, and Laravel.",
+  lang: propLang,
   noindex = false,
 } = Astro.props as SeoProps;
 
+const lang = resolveLocale(propLang ?? Astro.currentLocale);
+const t = getTranslations(lang);
+const defaultDescription = t.seo.description;
+const title = Astro.props.title ?? t.seo.title;
+const description = Astro.props.description ?? defaultDescription;
+
 const siteUrl = Astro.site ?? new URL("https://www.mariosdev.me");
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const enUrl = new URL(getLocalizedPath(Astro.url.pathname, "en"), siteUrl).href;
+const esUrl = new URL(getLocalizedPath(Astro.url.pathname, "es"), siteUrl).href;
+const isProfilePage = /^(\/es)?\/links\/?$/.test(Astro.url.pathname);
 
 let ogImageUrl: string | undefined;
+let personImageUrl: string | undefined;
 if (!noindex) {
-  const optimizedOgImage = await getImage({
-    src: ogBanner,
-    width: 1200,
-    height: 630,
-    format: "jpeg",
-  });
+  const [optimizedOgImage, optimizedPortrait] = await Promise.all([
+    getImage({
+      src: ogBanner,
+      width: 1200,
+      height: 630,
+      format: "jpeg",
+    }),
+    getImage({
+      src: portrait,
+      width: 400,
+      height: 400,
+      format: "jpeg",
+    }),
+  ]);
   ogImageUrl = new URL(optimizedOgImage.src, siteUrl).href;
+  personImageUrl = new URL(optimizedPortrait.src, siteUrl).href;
 }
 
 const jsonLd = !noindex
@@ -37,14 +63,18 @@ const jsonLd = !noindex
           "@id": `${siteUrl.origin}/#person`,
           name: "Mario Mendoza Cáceres",
           alternateName: ["Mario Mendoza", "@marioswc"],
-          jobTitle: "Software Developer",
-          description,
+          jobTitle:
+            lang === "es"
+              ? "Desarrollador de Software Full-Stack"
+              : "Full-Stack Software Developer",
+          description: defaultDescription,
           url: siteUrl.href,
           email: "mailto:mario.mendozac@icloud.com",
-          image: ogImageUrl,
+          image: personImageUrl,
           address: {
             "@type": "PostalAddress",
-            addressRegion: "Yucatán",
+            addressLocality: lang === "es" ? "Ciudad de México" : "Mexico City",
+            addressRegion: "CDMX",
             addressCountry: "MX",
           },
           alumniOf: {
@@ -54,32 +84,49 @@ const jsonLd = !noindex
           knowsLanguage: ["Spanish", "English"],
           knowsAbout: [
             "JavaScript",
-            "TypeScript",
             "HTML",
             "CSS",
             "Tailwind CSS",
-            "Node.js",
-            "Laravel",
             "React",
             "React Native",
-            "MySQL",
+            "Node.js",
+            "Express",
+            "REST APIs",
             "PostgreSQL",
+            "MySQL",
+            "Supabase",
             "Git",
             "GitHub",
           ],
           sameAs: [
             "https://github.com/marioswc",
             "https://www.linkedin.com/in/marioswc/",
+            "https://www.youtube.com/@marioswc/",
+            "https://www.instagram.com/mariosflx/",
           ],
         },
         {
           "@type": "WebSite",
           "@id": `${siteUrl.origin}/#website`,
-          name: "Mario Mendoza — Portfolio",
+          name: t.seo.siteName,
           url: siteUrl.href,
-          description,
-          inLanguage: "en",
+          description: defaultDescription,
+          inLanguage: ["en", "es"],
           author: {
+            "@id": `${siteUrl.origin}/#person`,
+          },
+        },
+        {
+          "@type": isProfilePage ? "ProfilePage" : "WebPage",
+          "@id": `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          name: title,
+          description,
+          inLanguage: lang,
+          isPartOf: {
+            "@id": `${siteUrl.origin}/#website`,
+          },
+          mainEntity: {
             "@id": `${siteUrl.origin}/#person`,
           },
         },
@@ -91,18 +138,21 @@ const jsonLd = !noindex
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content="Mario Mendoza Cáceres" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#0c0d0e" />
 <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
 
 {
   !noindex && (
     <>
       <link rel="canonical" href={canonicalUrl} />
+      <link rel="alternate" hreflang="en" href={enUrl} />
+      <link rel="alternate" hreflang="es" href={esUrl} />
+      <link rel="alternate" hreflang="x-default" href={enUrl} />
 
       <!-- Open Graph -->
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={isProfilePage ? "profile" : "website"} />
       <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:site_name" content="Mario Mendoza — Portfolio" />
+      <meta property="og:site_name" content={t.seo.siteName} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       {ogImageUrl && (
@@ -110,10 +160,11 @@ const jsonLd = !noindex
           <meta property="og:image" content={ogImageUrl} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content="Mario Mendoza — Software Developer portfolio preview" />
+          <meta property="og:image:alt" content={t.seo.ogImageAlt} />
         </>
       )}
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={t.ogLocale} />
+      <meta property="og:locale:alternate" content={t.ogLocaleAlternate} />
 
       <!-- Twitter / X -->
       <meta name="twitter:card" content="summary_large_image" />
@@ -122,7 +173,7 @@ const jsonLd = !noindex
       {ogImageUrl && (
         <>
           <meta name="twitter:image" content={ogImageUrl} />
-          <meta name="twitter:image:alt" content="Mario Mendoza — Software Developer portfolio preview" />
+          <meta name="twitter:image:alt" content={t.seo.ogImageAlt} />
         </>
       )}
 

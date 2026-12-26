@@ -1,7 +1,12 @@
 ---
 import techStack from "@/data/stack.json";
-import projects from "@/data/project.json";
-import experience from "@/data/experience.json";
+import {
+  getExperience,
+  getProjects,
+  getTranslations,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/translations";
 
 import HeroSection from "@/components/sections/HeroSection.astro";
 import TechStackSection from "@/components/sections/TechStackSection.astro";
@@ -9,18 +14,49 @@ import ProjectsSection from "@/components/sections/ProjectsSection.astro";
 import AboutSection from "@/components/sections/AboutSection.astro";
 import ExperienceSection from "@/components/sections/ExperienceSection.astro";
 import ContactSection from "@/components/sections/ContactSection.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
+const t = getTranslations(locale);
+const projects = getProjects(locale);
+const experience = getExperience(locale);
 ---
 
 <main id="main-content" class="mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6">
-  <HeroSection />
-  <TechStackSection items={techStack} />
-  <ProjectsSection projects={projects} />
+  <HeroSection
+    greeting={t.hero.greeting}
+    headline={t.hero.headline}
+    description={t.hero.description}
+    statusText={t.hero.statusText}
+    primaryCta={t.hero.primaryCta}
+    secondaryCta={t.hero.secondaryCta}
+  />
+  <TechStackSection title={t.techStack.title} items={techStack} />
+  <ProjectsSection title={t.projects.title} locale={locale} projects={projects} />
 
   <div class="mt-6 grid grid-cols-1 gap-10 border-t border-border py-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 lg:py-14">
-    <AboutSection />
-    <ExperienceSection items={experience} />
+    <AboutSection title={t.about.title} bio={t.about.bio} />
+    <ExperienceSection title={t.experience.title} items={experience} />
     <div class="sm:col-span-2 lg:col-span-1">
-      <ContactSection />
+      <ContactSection
+        title={t.contact.title}
+        headlineTop={t.contact.headlineTop}
+        headlineBottom={t.contact.headlineBottom}
+        contactCta={t.contact.contactCta}
+        sendEmailPrefix={t.contact.sendEmailPrefix}
+        copyLabel={t.contact.copyLabel}
+        copiedLabel={t.contact.copiedLabel}
+        resumeLabel={t.contact.resumeLabel}
+        resumeUrl={t.contact.resumeUrl}
+        resumeFilename={t.contact.resumeFilename}
+        resumeAriaLabel={t.contact.resumeAriaLabel}
+        socialLinksAria={t.contact.socialLinksAria}
+        githubAriaLabel={t.contact.githubAriaLabel}
+        linkedinAriaLabel={t.contact.linkedinAriaLabel}
+      />
     </div>
   </div>
 </main>

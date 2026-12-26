@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-const pages = ["/"];
+const pages = ["/", "/es/", "/links/", "/es/links/"];
 
 export const GET: APIRoute = ({ site }) => {
   const baseUrl = site ?? new URL("https://www.mariosdev.me");
