@@ -1,59 +1,59 @@
 [
   {
-    "slug": "dailyquo",
-    "title": "DailyQuo",
-    "stack": ["React", "JavaScript", "REST API"],
-    "description": "Web application built with React that delivers a single inspirational quote for each day of the year using an external API.",
-    "href": "https://github.com/marioswc/dailyquo",
-    "demo": "https://dailyquo.vercel.app/",
-    "image": "dailyquo-preview.png",
+    "slug": "nutrishop",
+    "title": "NutriShop",
+    "stack": ["React", "Express", "PostgreSQL"],
+    "description": "Full-stack sports nutrition storefront with server-side filtering, persistent cart with stock limits, Zod-validated REST API, and 46 automated CI tests.",
+    "href": "https://github.com/marioswc/nutrishop",
+    "demo": "https://frontend-three-inky-79.vercel.app/",
+    "image": "nutrishop-preview.png",
     "caseStudy": {
-      "tagline": "Daily inspirational quote web app",
-      "overview": "A minimal web application designed to surface one curated inspirational quote for each day of the year, keeping the reading experience calm, fast, and distraction-free.",
+      "tagline": "Full-stack sports nutrition storefront & REST API",
+      "overview": "A full-stack sports nutrition storefront built with React 19, Tailwind CSS v4, Express 5, and PostgreSQL, pairing a WCAG 2.1 AAA responsive UI and persistent cart with a tested, schema-validated REST API.",
       "highlights": [
-        "Fetches quote data from an external REST API with clean loading and fallback states.",
-        "Maps each day of the year to a single daily quote for a consistent experience.",
-        "Responsive React interface deployed live on Vercel."
+        "Server-side category filtering, case-insensitive search (ILIKE), and URL-synced pagination across 96 products, with debounced input and AbortController race-condition protection.",
+        "Persistent shopping cart via React Context and localStorage enforcing live stock limits, plus dedicated product detail views, skeleton loaders, and retryable error states.",
+        "13-endpoint REST API with Zod runtime validation, parameterized SQL, rate limiting, and 46 automated tests (node:test + Supertest) across 2 GitHub Actions CI pipelines."
       ],
-      "architecture": "Structured with modular React components separating API data fetching from UI presentation to keep state predictable and easy to maintain."
+      "architecture": "Layered Express 5 backend (routes → controllers → services → schemas) backed by versioned PostgreSQL migrations and idempotent seeding on Render, paired with a feature-based React 19 + Vite SPA deployed on Vercel."
     }
   },
   {
     "slug": "plate",
     "title": "Plate",
     "stack": ["React Native", "Supabase", "REST API"],
-    "description": "Multiplatform social fitness app inspired by Hevy, powered by Supabase and integrated with a public exercise API.",
+    "description": "Cross-platform workout-tracking mobile app inspired by Hevy, powered by Supabase and integrated with a public exercise API.",
     "href": "https://github.com/marioswc/plate",
     "demo": "",
     "image": "plate-preview.png",
     "caseStudy": {
-      "tagline": "Cross-platform social fitness tracking app",
-      "overview": "A multiplatform mobile application inspired by Hevy, built so users can log workouts, browse exercises, and track training consistency across iOS and Android.",
+      "tagline": "Multiplatform fitness & workout tracking app",
+      "overview": "A cross-platform mobile application inspired by Hevy, built with React Native and Supabase for structured workout logging and cloud data persistence.",
       "highlights": [
-        "Built with React Native for a unified cross-platform mobile experience.",
-        "Uses Supabase for user authentication, relational workout data, and backend persistence.",
-        "Integrates a public exercise REST API to search and explore structured exercise catalogs."
+        "Cross-platform mobile experience built with React Native for consistent UX on iOS and Android.",
+        "Structured workout logging backed by Supabase authentication and cloud persistence.",
+        "Integrated with a public exercise REST API to search and explore structured exercise catalogs."
       ],
-      "architecture": "Pairs a React Native client with Supabase as Backend-as-a-Service and an external exercise API, balancing fast iteration with relational data modeling."
+      "architecture": "Pairs a React Native client with Supabase as Backend-as-a-Service and an external exercise API, balancing fast iteration with relational workout modeling."
     }
   },
   {
-    "slug": "dsac",
-    "title": "DSAC",
-    "stack": ["Laravel", "MySQL"],
-    "description": "Accounting management system featuring authentication, role management, appointment scheduling, PDF generation, email notifications, and document uploads.",
-    "href": "https://github.com/marioswc/dsac",
-    "demo": "",
-    "image": "dsac-preview.png",
+    "slug": "dailyquo",
+    "title": "DailyQuo",
+    "stack": ["React", "JavaScript", "Tailwind CSS", "REST API"],
+    "description": "Responsive web app delivering a daily inspirational quote mapped across the calendar year, with localStorage caching and clipboard copy.",
+    "href": "https://github.com/marioswc/dailyquo",
+    "demo": "https://dailyquo.vercel.app/",
+    "image": "dailyquo-preview.png",
     "caseStudy": {
-      "tagline": "Full-stack accounting & client management system",
-      "overview": "A web platform built to organize accounting firm operations, streamlining client appointments, role-based workflows, and financial document management in one place.",
+      "tagline": "Daily inspirational quotes web app",
+      "overview": "A responsive web application built with React, JavaScript, and Tailwind CSS that serves a curated daily inspirational quote mapped across the calendar year.",
       "highlights": [
-        "Authentication and role-based access control separating admin and client capabilities.",
-        "Appointment scheduling module integrated with automated email notifications.",
-        "On-demand PDF report generation and file uploads stored with MySQL relational tracking."
+        "Asynchronous API fetching paired with localStorage caching to reduce redundant network requests.",
+        "Custom React hooks isolating daily quote mapping, caching, and UI state.",
+        "One-click clipboard copy functionality deployed live on Vercel."
       ],
-      "architecture": "Built on Laravel's MVC architecture with normalized MySQL schemas connecting users, roles, appointments, and uploaded documents."
+      "architecture": "Encapsulates asynchronous API fetching, calendar-day mapping, and localStorage caching inside custom React hooks to keep UI components clean and predictable."
     }
   }
 ]

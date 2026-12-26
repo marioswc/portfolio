@@ -100,7 +100,7 @@ const dialogPayload = {
             data-project-card={slug}
             class="group flex flex-col overflow-hidden rounded-xl border border-border bg-bg transition-colors duration-200 ease-linear hover:border-text/30"
           >
-            {resolvedImage && (
+            {resolvedImage ? (
               <button
                 type="button"
                 data-project-open={slug}
@@ -122,6 +122,20 @@ const dialogPayload = {
                   data-project-preview
                   class="h-full w-full object-cover object-center transition-transform duration-300 ease-linear group-hover:scale-[1.02]"
                 />
+              </button>
+            ) : (
+              <button
+                type="button"
+                data-project-open={slug}
+                aria-haspopup="dialog"
+                aria-controls={dialogId}
+                aria-label={openCaseStudyAria}
+                class="flex aspect-3/2 w-full cursor-pointer flex-col items-center justify-center gap-1 border-b border-border bg-bg-header px-4 text-center transition-colors duration-200 ease-linear hover:bg-bg"
+              >
+                <span class="font-display text-sm font-semibold tracking-tight text-text">
+                  {title}
+                </span>
+                <span class="text-xs text-muted">{pt.previewPendingLabel}</span>
               </button>
             )}
 
@@ -342,11 +356,10 @@ const dialogPayload = {
           `[data-project-card="${CSS.escape(slug)}"] [data-project-preview]`,
         );
         if (cardImg) {
-          imageEl.src = cardImg.currentSrc || cardImg.src;
+          // Set srcset before src so the browser picks the optimal WebP width in a single pass
           if (cardImg.srcset) imageEl.srcset = cardImg.srcset;
           else imageEl.removeAttribute("srcset");
-          imageEl.width = cardImg.naturalWidth || cardImg.width;
-          imageEl.height = cardImg.naturalHeight || cardImg.height;
+          imageEl.src = cardImg.currentSrc || cardImg.src;
           imageEl.alt = `${project.title} ${labels.previewSuffix}`;
           mediaEl.hidden = false;
         } else {
