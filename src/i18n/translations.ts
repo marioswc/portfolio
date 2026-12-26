@@ -42,7 +42,7 @@ export const translations = {
       siteName: "Mario Mendoza — Portfolio",
       title: "Mario Mendoza — Software Developer",
       description:
-        "Software Developer and Computer Systems Engineering graduate building clean web and mobile apps with TypeScript, React, React Native, Node.js, and Laravel.",
+        "Full-stack Software Developer based in Mexico City building web and mobile apps with JavaScript, React, React Native, Node.js, Express, and PostgreSQL.",
       ogImageAlt: "Mario Mendoza — Software Developer portfolio preview",
       linksTitle: "Links — Mario Mendoza",
       linksDescription:
@@ -70,7 +70,7 @@ export const translations = {
       greeting: "Hey, I'm Mario.",
       headline: "Building better software.",
       description:
-        "Software Developer from Yucatán, México, focused on backend systems, clean interfaces, and scalable applications.",
+        "Full-stack developer based in Mexico City, focused on clean interfaces and scalable backend systems.",
       statusText: "Available for work",
       primaryCta: { label: "View Projects", href: "#projects" },
       secondaryCta: { label: "Get in Touch", href: "#contact" },
@@ -99,6 +99,7 @@ export const translations = {
       openRepoSuffix: "repository on GitHub",
       newTabSuffix: "(opens in a new tab)",
       previewSuffix: "preview",
+      previewPendingLabel: "Preview coming soon",
     },
     about: {
       title: "About",
@@ -127,7 +128,7 @@ export const translations = {
       rights: "All rights reserved.",
     },
     linksPage: {
-      subtitle: "Software Developer · Yucatán, MX",
+      subtitle: "Software Developer · Mexico City, MX",
       socialNavAria: "Social profiles",
       mainNavAria: "Main links",
       newTabSuffix: "(opens in a new tab)",
@@ -142,7 +143,7 @@ export const translations = {
       siteName: "Mario Mendoza — Portafolio",
       title: "Mario Mendoza — Desarrollador de Software",
       description:
-        "Desarrollador de Software y egresado de Ingeniería en Sistemas Computacionales creando aplicaciones web y móviles con TypeScript, React, React Native, Node.js y Laravel.",
+        "Desarrollador de Software full-stack en Ciudad de México creando aplicaciones web y móviles con JavaScript, React, React Native, Node.js, Express y PostgreSQL.",
       ogImageAlt: "Mario Mendoza — Vista previa del portafolio de Desarrollador de Software",
       linksTitle: "Enlaces — Mario Mendoza",
       linksDescription:
@@ -170,7 +171,7 @@ export const translations = {
       greeting: "Hey, soy Mario.",
       headline: "Creando mejor software.",
       description:
-        "Desarrollador de software en Yucatán, México, enfocado en backend, interfaces limpias y aplicaciones escalables.",
+        "Desarrollador full-stack en Ciudad de México, enfocado en interfaces limpias y sistemas backend escalables.",
       statusText: "Disponible para trabajar",
       primaryCta: { label: "Ver Proyectos", href: "#projects" },
       secondaryCta: { label: "Contáctame", href: "#contact" },
@@ -199,6 +200,7 @@ export const translations = {
       openRepoSuffix: "en GitHub",
       newTabSuffix: "(se abre en una nueva pestaña)",
       previewSuffix: "vista previa",
+      previewPendingLabel: "Vista previa pronto",
     },
     about: {
       title: "Sobre mí",
@@ -227,7 +229,7 @@ export const translations = {
       rights: "Todos los derechos reservados.",
     },
     linksPage: {
-      subtitle: "Desarrollador de Software · Yucatán, MX",
+      subtitle: "Desarrollador de Software · Ciudad de México, MX",
       socialNavAria: "Perfiles sociales",
       mainNavAria: "Enlaces principales",
       newTabSuffix: "(se abre en una nueva pestaña)",
@@ -258,70 +260,70 @@ const projectsEsBySlug: Record<
   string,
   Pick<ProjectItem, "description" | "caseStudy">
 > = {
-  dailyquo: {
+  nutrishop: {
     description:
-      "Aplicación web construida con React que muestra una frase inspiradora para cada día del año consumiendo una API externa.",
+      "Tienda web full-stack de suplementos deportivos con filtrado en servidor, carrito persistente con control de stock, API REST validada con Zod y 46 pruebas en CI.",
     caseStudy: {
-      tagline: "Aplicación web de frases inspiradoras diarias",
+      tagline: "Tienda web full-stack de nutrición deportiva y API REST",
       overview:
-        "Una aplicación web minimalista diseñada para mostrar una frase inspiradora distinta cada día del año, manteniendo una lectura rápida, serena y sin distracciones.",
+        "Tienda web full-stack de suplementos deportivos construida con React 19, Tailwind CSS v4, Express 5 y PostgreSQL, combinando una interfaz accesible (WCAG 2.1 AAA) y carrito persistente con una API REST probada y validada por esquemas.",
       highlights: [
-        "Consume datos desde una API REST externa con estados limpios de carga y respaldo.",
-        "Asigna a cada día del año una frase fija para ofrecer una experiencia consistente.",
-        "Interfaz responsiva en React desplegada en producción en Vercel.",
+        "Filtrado por categorías en servidor, búsqueda parcial (ILIKE) y paginación sincronizada en la URL sobre 96 productos, con debounce y cancelación vía AbortController.",
+        "Carrito persistente con React Context y localStorage validando límites de stock, además de vistas de detalle, skeleton loaders y estados de error reintentables.",
+        "API REST de 13 endpoints con validación en Zod, SQL parametrizado, rate limiting y 46 pruebas automatizadas (node:test + Supertest) en 2 pipelines de GitHub Actions.",
       ],
       architecture:
-        "Estructurada con componentes modulares en React que separan la obtención de datos de la presentación para mantener un estado predecible y fácil de mantener.",
+        "Backend por capas en Express 5 (routes → controllers → services → schemas) con migraciones versionadas en PostgreSQL y seed idempotente en Render, conectado a una SPA en React 19 + Vite desplegada en Vercel.",
     },
   },
   plate: {
     description:
-      "Aplicación móvil multiplataforma de fitness social inspirada en Hevy, impulsada por Supabase e integrada con una API pública de ejercicios.",
+      "Aplicación móvil multiplataforma para registro de entrenamientos inspirada en Hevy, impulsada por Supabase e integrada con una API pública de ejercicios.",
     caseStudy: {
-      tagline: "App móvil multiplataforma de entrenamiento social",
+      tagline: "App móvil multiplataforma de entrenamiento y fitness",
       overview:
-        "Una aplicación móvil inspirada en Hevy diseñada para registrar entrenamientos, explorar rutinas de ejercicios y mantener constancia desde iOS y Android.",
+        "Aplicación móvil multiplataforma inspirada en Hevy, desarrollada con React Native y Supabase para el registro estructurado de rutinas y persistencia en la nube.",
       highlights: [
-        "Desarrollada con React Native para ofrecer una experiencia móvil unificada en múltiples plataformas.",
-        "Utiliza Supabase para autenticación de usuarios, persistencia relacional de entrenamientos y sincronización.",
-        "Integra una API REST pública de ejercicios para buscar y consultar catálogos estructurados.",
+        "Experiencia móvil multiplataforma desarrollada con React Native para iOS y Android.",
+        "Registro estructurado de entrenamientos con autenticación y persistencia en la nube en Supabase.",
+        "Integración con una API REST pública de ejercicios para explorar y buscar catálogos.",
       ],
       architecture:
         "Combina un cliente en React Native con Supabase como Backend-as-a-Service y una API externa de ejercicios, equilibrando iteración rápida con modelado relacional.",
     },
   },
-  dsac: {
+  dailyquo: {
     description:
-      "Sistema de gestión contable con autenticación, manejo de roles, agenda de citas, generación de PDFs, notificaciones por correo y carga de documentos.",
+      "Aplicación web responsiva que muestra una frase inspiradora diaria mapeada al año calendario, con caché en localStorage y copiado al portapapeles.",
     caseStudy: {
-      tagline: "Plataforma full-stack de gestión contable y clientes",
+      tagline: "Aplicación web de frases inspiradoras diarias",
       overview:
-        "Una plataforma web construida para centralizar la operación de un despacho contable, agilizando citas, flujos por roles y administración documental en un solo lugar.",
+        "Aplicación web responsiva construida con React, JavaScript y Tailwind CSS que entrega una frase inspiradora distinta mapeada a cada día del año calendario.",
       highlights: [
-        "Autenticación y control de acceso basado en roles separando funciones administrativas y de clientes.",
-        "Módulo de agendamiento de citas integrado con notificaciones automáticas por correo electrónico.",
-        "Generación de reportes en PDF bajo demanda y carga segura de documentos respaldada en MySQL.",
+        "Consumo asíncrono de API combinado con caché en localStorage para reducir peticiones redundantes.",
+        "Hooks personalizados en React que separan la obtención de datos, el caché y el estado de la interfaz.",
+        "Funcionalidad de copiado al portapapeles en un clic, desplegada en Vercel.",
       ],
       architecture:
-        "Construida sobre la arquitectura MVC de Laravel con esquemas relacionales en MySQL que conectan usuarios, roles, citas y documentos cargados.",
+        "Encapsula el consumo asíncrono de API, el mapeo diario y el caché en localStorage dentro de hooks personalizados de React para mantener componentes limpios y predecibles.",
     },
   },
 };
 
 const experienceEs: ExperienceItem[] = [
   {
-    role: "NASA Space Hackathon",
-    organization: "Participante",
-    period: "2026",
+    role: "NASA Space Apps Challenge",
+    organization: "Hackathon",
+    period: "Nov 2026",
     description:
-      "Desarrollo de software de monitoreo de salud para astronautas en misiones espaciales.",
+      "Colaboración en equipo de 5 personas diseñando un software de monitoreo de salud para misiones espaciales de larga duración.",
   },
   {
-    role: "Ing. en Sistemas Computacionales",
-    organization: "Instituto Tecnológico de Mérida",
-    period: "2022 — 2026",
+    role: "Desarrollador Web Freelance",
+    organization: "Independiente",
+    period: "2024 — 2026",
     description:
-      "Enfoque en ingeniería de software, bases de datos y desarrollo web full-stack.",
+      "Diseño, desarrollo y despliegue de un sitio web corporativo con filtrado por categorías, SEO y diseño responsivo.",
   },
 ];
 
