@@ -292,7 +292,6 @@ const dialogPayload = {
     const closeBtn = dialog.querySelector<HTMLButtonElement>("[data-dialog-close]");
     const bodyEl = dialog.querySelector<HTMLElement>("[data-dialog-body]");
     const mediaEl = dialog.querySelector<HTMLElement>("[data-dialog-media]");
-    const imageEl = dialog.querySelector<HTMLImageElement>("[data-dialog-image]");
     const stackEl = dialog.querySelector<HTMLUListElement>("[data-dialog-stack]");
     const overviewEl = dialog.querySelector<HTMLElement>("[data-dialog-overview]");
     const highlightsSection = dialog.querySelector<HTMLElement>("[data-dialog-highlights-section]");
@@ -351,18 +350,22 @@ const dialogPayload = {
         taglineEl.hidden = !project.tagline;
       }
 
-      if (mediaEl && imageEl) {
+      if (mediaEl) {
         const cardImg = section.querySelector<HTMLImageElement>(
           `[data-project-card="${CSS.escape(slug)}"] [data-project-preview]`,
         );
         if (cardImg) {
-          // Set srcset before src so the browser picks the optimal WebP width in a single pass
-          if (cardImg.srcset) imageEl.srcset = cardImg.srcset;
-          else imageEl.removeAttribute("srcset");
-          imageEl.src = cardImg.currentSrc || cardImg.src;
-          imageEl.alt = `${project.title} ${labels.previewSuffix}`;
+          const img = cardImg.cloneNode(false) as HTMLImageElement;
+          img.removeAttribute("data-project-preview");
+          img.sizes = "(max-width: 672px) calc(100vw - 4.5rem), 624px";
+          img.loading = "eager";
+          img.fetchPriority = "high";
+          img.alt = `${project.title} ${labels.previewSuffix}`;
+          img.className = "h-full w-full object-cover object-center";
+          mediaEl.replaceChildren(img);
           mediaEl.hidden = false;
         } else {
+          mediaEl.replaceChildren();
           mediaEl.hidden = true;
         }
       }
