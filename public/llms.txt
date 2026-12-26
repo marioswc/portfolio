@@ -1,6 +1,6 @@
 # Mario Mendoza Cáceres
 
-> Software Developer from Yucatán, México, focused on backend systems, clean interfaces, and scalable applications. Computer Systems Engineering graduate from Instituto Tecnológico de Mérida (2022–2026).
+> Full-stack developer based in Mexico City, focused on clean interfaces and scalable backend systems. Computer Systems Engineering graduate from Instituto Tecnológico de Mérida (2022–2026).
 
 ## Main
 
@@ -13,15 +13,16 @@
 
 ## Projects
 
-- [DailyQuo (Demo)](https://dailyquo.vercel.app/): Web application built with React that delivers a single inspirational quote for each day of the year using an external API.
-- [DailyQuo (GitHub)](https://github.com/marioswc/dailyquo): Source code for DailyQuo (`React`, `JavaScript`, `REST API`).
-- [Plate (GitHub)](https://github.com/marioswc/plate): Multiplatform social fitness app inspired by Hevy, built with `React Native`, `Supabase`, and a public exercise API.
-- [DSAC (GitHub)](https://github.com/marioswc/dsac): Accounting management system built with `Laravel` and `MySQL` featuring authentication, role management, appointment scheduling, PDF generation, email notifications, and document uploads.
+- [NutriShop (Demo)](https://frontend-three-inky-79.vercel.app/): Live frontend deployment of NutriShop, a full-stack sports nutrition storefront with server-side filtering, persistent cart with stock limits, and WCAG 2.1 AAA UI.
+- [NutriShop (GitHub)](https://github.com/marioswc/nutrishop): Source code for NutriShop (`React 19`, `Tailwind CSS v4`, `Express 5`, `PostgreSQL`, `Zod`), featuring a 13-endpoint layered REST API, 46 automated tests, and GitHub Actions CI.
+- [Plate (GitHub)](https://github.com/marioswc/plate): Multiplatform workout-tracking mobile app inspired by Hevy, built with `React Native`, `Supabase`, and a public exercise API.
+- [DailyQuo (Demo)](https://dailyquo.vercel.app/): Responsive web application built with `React`, `JavaScript`, and `Tailwind CSS` delivering a daily inspirational quote with `localStorage` caching, custom hooks, and clipboard copy.
+- [DailyQuo (GitHub)](https://github.com/marioswc/dailyquo): Source code for DailyQuo (`React`, `JavaScript`, `Tailwind CSS`, `REST API`).
 
 ## Journey
 
-- NASA Space Hackathon (2026): Participant — Built health monitoring software for astronauts on space missions.
-- B.S. in Computer Systems — Instituto Tecnológico de Mérida (2022–2026): Focused on software engineering, databases, and full-stack web apps.
+- NASA Space Apps Challenge (Nov 2026): Collaborated in a 5-person team to design a health-monitoring software concept for long-duration space missions.
+- Freelance Web Developer (2024–2026): Designed, built, and deployed a corporate website featuring category filtering, SEO metadata, and responsive layouts.
 
 ## Profiles & Contact
 

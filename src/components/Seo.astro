@@ -63,14 +63,18 @@ const jsonLd = !noindex
           "@id": `${siteUrl.origin}/#person`,
           name: "Mario Mendoza Cáceres",
           alternateName: ["Mario Mendoza", "@marioswc"],
-          jobTitle: lang === "es" ? "Desarrollador de Software" : "Software Developer",
+          jobTitle:
+            lang === "es"
+              ? "Desarrollador de Software Full-Stack"
+              : "Full-Stack Software Developer",
           description: defaultDescription,
           url: siteUrl.href,
           email: "mailto:mario.mendozac@icloud.com",
           image: personImageUrl,
           address: {
             "@type": "PostalAddress",
-            addressRegion: "Yucatán",
+            addressLocality: lang === "es" ? "Ciudad de México" : "Mexico City",
+            addressRegion: "CDMX",
             addressCountry: "MX",
           },
           alumniOf: {
@@ -80,16 +84,17 @@ const jsonLd = !noindex
           knowsLanguage: ["Spanish", "English"],
           knowsAbout: [
             "JavaScript",
-            "TypeScript",
             "HTML",
             "CSS",
             "Tailwind CSS",
-            "Node.js",
-            "Laravel",
             "React",
             "React Native",
-            "MySQL",
+            "Node.js",
+            "Express",
+            "REST APIs",
             "PostgreSQL",
+            "MySQL",
+            "Supabase",
             "Git",
             "GitHub",
           ],
