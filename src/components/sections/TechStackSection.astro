@@ -43,7 +43,7 @@ const cycles = Array.from({ length: repeatCount }, (_, cycleIndex) => cycleIndex
       >
         <defs>
           {resolvedItems.map(({ Icon }, id) => (
-            <Icon id={`tech-icon-${id}`} width="16" height="16" />
+            <Icon id={`tech-icon-${id}`} width="19" height="19" />
           ))}
         </defs>
       </svg>
@@ -57,18 +57,19 @@ const cycles = Array.from({ length: repeatCount }, (_, cycleIndex) => cycleIndex
                   {resolvedItems.map(({ name }, id) => (
                     <li
                       aria-hidden={copy === 0 && cycle > 0 ? "true" : undefined}
-                      class="inline-flex shrink-0 select-none items-center gap-2 rounded-lg border border-border bg-bg-header px-3 py-2 text-sm text-text transition-colors duration-200 ease-linear hover:border-text/30 hover:bg-bg"
+                      class="group inline-flex shrink-0 select-none items-center gap-2 py-1 text-[15px] font-medium text-muted transition-colors duration-200 ease-linear hover:text-text"
                     >
-                      <svg class="h-4 w-4 shrink-0" width="16" height="16" aria-hidden="true">
+                      <svg
+                        class="h-[19px] w-[19px] shrink-0 opacity-70 grayscale transition-[filter,opacity] duration-200 ease-linear group-hover:opacity-100 group-hover:grayscale-0"
+                        width="19"
+                        height="19"
+                        aria-hidden="true"
+                      >
                         <use href={`#tech-icon-${id}`} />
                       </svg>
                       <span class="whitespace-nowrap">{name}</span>
                     </li>
                   ))}
-                  <li
-                    aria-hidden="true"
-                    class="marquee-divider mx-1.5 h-4 w-px shrink-0 rounded-full bg-border"
-                  />
                 </>
               ))}
             </ul>
@@ -81,7 +82,7 @@ const cycles = Array.from({ length: repeatCount }, (_, cycleIndex) => cycleIndex
 
 <style>
   .marquee {
-    --marquee-gap: 0.625rem;
+    --marquee-gap: 2rem;
     overflow: hidden;
     contain: layout style paint;
     mask-image: linear-gradient(
@@ -139,8 +140,7 @@ const cycles = Array.from({ length: repeatCount }, (_, cycleIndex) => cycleIndex
     }
 
     .marquee-group[aria-hidden="true"],
-    .marquee-group li[aria-hidden="true"],
-    .marquee-divider {
+    .marquee-group li[aria-hidden="true"] {
       display: none;
     }
   }
