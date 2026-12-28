@@ -40,7 +40,7 @@
   {
     "slug": "dailyquo",
     "title": "DailyQuo",
-    "stack": ["React", "JavaScript", "Tailwind CSS", "REST API"],
+    "stack": ["React", "Tailwind CSS", "REST API"],
     "description": "Responsive web app delivering a daily inspirational quote mapped across the calendar year, with localStorage caching and clipboard copy.",
     "href": "https://github.com/marioswc/dailyquo",
     "demo": "https://dailyquo.vercel.app/",
