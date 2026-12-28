@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import type { SvgComponent } from "astro/types";
 import Layout from "@/layouts/Layout.astro";
 import Footer from "@/components/Footer.astro";
+import MexicoFlag from "@/components/ui/MexicoFlag.astro";
 import avatar from "@/assets/images/mariospp.jpg";
 import GitHubIcon from "@/assets/icons/social/GitHub.svg";
 import LinkedInIcon from "@/assets/icons/social/linkedin.svg";
@@ -83,8 +84,13 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
         >
           Mario Mendoza
         </h1>
-        <p class="mt-1 text-xs text-muted sm:text-sm">
-          {t.linksPage.subtitle}
+        <p class="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-muted sm:text-sm">
+          <span>{t.linksPage.role}</span>
+          <span aria-hidden="true">·</span>
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <span>{t.linksPage.location}</span>
+            <MexicoFlag />
+          </span>
         </p>
       </div>
 

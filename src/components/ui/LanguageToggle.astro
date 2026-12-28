@@ -22,24 +22,158 @@ const { class: className = "" } = Astro.props;
   href={targetHref}
   hreflang={targetLocale}
   data-lang-toggle
+  data-lang-code={t.header.languageCode}
   aria-label={t.header.languageSwitchLabel}
   title={t.header.languageSwitchLabel}
   class:list={[
-    "inline-flex h-9 min-w-8 cursor-pointer items-center justify-center rounded-md px-1.5 font-display text-xs font-semibold tracking-wide text-muted transition duration-200 ease-linear hover:bg-bg-header hover:text-text active:scale-[0.96] md:h-8",
+    "relative inline-flex h-9 min-w-8 cursor-pointer items-center justify-center overflow-hidden rounded-md px-1.5 font-display text-xs font-semibold tracking-wide text-muted transition duration-200 ease-linear hover:bg-bg-header hover:text-text active:scale-[0.96] md:h-8",
     className,
   ]}
 >
-  {t.header.languageCode}
+  <span data-lang-label class="inline-flex h-5 items-center justify-center">
+    {t.header.languageCode}
+  </span>
+  <span
+    data-lang-prev
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 inline-flex items-center justify-center opacity-0"
+  ></span>
 </a>
 
 <script>
-  document.querySelectorAll<HTMLAnchorElement>("[data-lang-toggle]").forEach((link) => {
-    link.addEventListener("click", () => {
+  const root = document.documentElement;
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const langLinks = document.querySelectorAll<HTMLAnchorElement>("[data-lang-toggle]");
+
+  const consumeSwapCode = () => {
+    try {
+      const from = sessionStorage.getItem("lang-swap-from");
+      if (from) sessionStorage.removeItem("lang-swap-from");
+      return from;
+    } catch {
+      return null;
+    }
+  };
+
+  const playArrivalFallback = (fromCode: string) => {
+    if (reducedMotionQuery.matches) return;
+
+    langLinks.forEach((link) => {
+      const current = link.querySelector<HTMLElement>("[data-lang-label]");
+      const prev = link.querySelector<HTMLElement>("[data-lang-prev]");
+      if (!current || !prev) return;
+
+      prev.textContent = fromCode;
+      prev.classList.add("animate-swap-out-down");
+      current.classList.add("animate-swap-in-top");
+
+      prev.addEventListener(
+        "animationend",
+        () => {
+          prev.classList.remove("animate-swap-out-down");
+          prev.textContent = "";
+        },
+        { once: true },
+      );
+      current.addEventListener(
+        "animationend",
+        () => current.classList.remove("animate-swap-in-top"),
+        { once: true },
+      );
+    });
+  };
+
+  langLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
       try {
         sessionStorage.setItem("lang-scroll-y", String(window.scrollY));
+        const marqueeTrack = document.querySelector<HTMLElement>(".marquee-track");
+        const computed = marqueeTrack?.getAnimations()[0]?.effect?.getComputedTiming();
+        const duration = Number(computed?.duration);
+        if (
+          typeof computed?.progress === "number" &&
+          Number.isFinite(duration) &&
+          duration > 0
+        ) {
+          sessionStorage.setItem(
+            "marquee-sync",
+            JSON.stringify({
+              p: computed.progress * duration,
+              at: Date.now(),
+              d: duration,
+            }),
+          );
+        }
       } catch {
         // Ignore storage denial
       }
+
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey ||
+        reducedMotionQuery.matches
+      ) {
+        return;
+      }
+
+      const code = link.dataset.langCode;
+      if (code) {
+        try {
+          sessionStorage.setItem("lang-swap-from", code);
+        } catch {
+          // Ignore storage denial
+        }
+      }
+
+      const label = link.querySelector<HTMLElement>("[data-lang-label]");
+      if (label) label.style.viewTransitionName = "lang-code";
+    });
+  });
+
+  if (root.dataset.langSwap === "true") {
+    if ("onpagereveal" in window) {
+      let handled = false;
+      window.addEventListener(
+        "pagereveal",
+        (event) => {
+          handled = true;
+          const fromCode = consumeSwapCode();
+          const viewTransition = (event as Event & { viewTransition?: ViewTransition | null })
+            .viewTransition;
+
+          if (viewTransition) {
+            viewTransition.finished.finally(() => {
+              delete root.dataset.langSwap;
+            });
+          } else {
+            delete root.dataset.langSwap;
+            if (fromCode) playArrivalFallback(fromCode);
+          }
+        },
+        { once: true },
+      );
+
+      window.setTimeout(() => {
+        if (handled) return;
+        const fromCode = consumeSwapCode();
+        delete root.dataset.langSwap;
+        if (fromCode) playArrivalFallback(fromCode);
+      }, 350);
+    } else {
+      const fromCode = consumeSwapCode();
+      delete root.dataset.langSwap;
+      if (fromCode) playArrivalFallback(fromCode);
+    }
+  }
+
+  window.addEventListener("pageshow", () => {
+    langLinks.forEach((link) => {
+      const label = link.querySelector<HTMLElement>("[data-lang-label]");
+      if (label) label.style.viewTransitionName = "";
     });
   });
 </script>

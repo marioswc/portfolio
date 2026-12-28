@@ -1,22 +1,73 @@
 ---
+import { Image } from "astro:assets";
+import aboutPortrait from "@/assets/images/about-portrait.webp";
+
 interface Props {
   id?: string;
   title?: string;
   bio?: string;
+  portraitAlt?: string;
+  educationLabel?: string;
+  degree?: string;
+  school?: string;
+  languagesLabel?: string;
+  languages?: string;
 }
 
 const {
   id = "about",
   title = "About",
-  bio = "Computer Systems Engineering graduate from Instituto Tecnológico de Mérida. Currently looking for my first role to ship real features and grow with a strong team.",
+  bio = "I build reliable web and mobile apps from UI to database. Looking for my first role to ship real features and grow with a strong team.",
+  portraitAlt = "Childhood photo of Mario Mendoza",
+  educationLabel = "Education",
+  degree = "Computer Systems Engineering",
+  school = "Instituto Tecnológico de Mérida · 2022–2026",
+  languagesLabel = "Languages",
+  languages = "Spanish (Native) · English (B1)",
 } = Astro.props;
 ---
 
-<section id={id} aria-labelledby="about-heading" class="scroll-mt-20">
-  <h2 id="about-heading" class="mb-4 font-display text-base font-semibold text-text">
+<section id={id} aria-labelledby="about-heading" class="relative scroll-mt-20">
+  <div
+    class="pointer-events-none absolute -top-6 right-1 h-14 w-14 rotate-10 overflow-hidden rounded-xl border border-border bg-bg-header p-0.5 shadow-xs sm:-top-7 sm:right-1.5 sm:h-15 sm:w-15"
+  >
+    <Image
+      src={aboutPortrait}
+      alt={portraitAlt}
+      width={60}
+      height={60}
+      widths={[60, 120, 180]}
+      sizes="(min-width: 640px) 60px, 56px"
+      quality={82}
+      fit="cover"
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+      class="h-full w-full rounded-[10px] object-cover"
+    />
+  </div>
+
+  <h2 id="about-heading" class="mb-4 pr-20 font-display text-base font-semibold text-text">
     {title}
   </h2>
-  <p class="text-sm leading-relaxed text-muted">
+  <p class="min-h-[3lh] text-sm leading-relaxed text-muted">
     {bio}
   </p>
+
+  <dl class="mt-4 space-y-3 border-t border-border pt-4 text-xs">
+    <div>
+      <dt class="font-display text-[11px] font-semibold uppercase tracking-wider text-muted">
+        {educationLabel}
+      </dt>
+      <dd class="mt-1 font-medium text-text">{degree}</dd>
+      <dd class="mt-0.5 text-muted tabular-nums">{school}</dd>
+    </div>
+
+    <div>
+      <dt class="font-display text-[11px] font-semibold uppercase tracking-wider text-muted">
+        {languagesLabel}
+      </dt>
+      <dd class="mt-1 text-text">{languages}</dd>
+    </div>
+  </dl>
 </section>

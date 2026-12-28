@@ -52,6 +52,18 @@ const lang = resolveLocale(propLang ?? Astro.currentLocale);
           if (!g()) a(null);
         });
         try {
+          if (sessionStorage.getItem("lang-swap-from")) {
+            r.dataset.langSwap = "true";
+          }
+          const ms = sessionStorage.getItem("marquee-sync");
+          if (ms) {
+            sessionStorage.removeItem("marquee-sync");
+            const { p, at, d } = JSON.parse(ms);
+            if (Number.isFinite(p) && Number.isFinite(at) && Number.isFinite(d) && d > 0) {
+              const offset = (((p + Math.max(0, Date.now() - at)) % d) + d) % d;
+              r.style.setProperty("--marquee-delay", `-${offset}ms`);
+            }
+          }
           const y = sessionStorage.getItem("lang-scroll-y");
           if (y !== null) {
             sessionStorage.removeItem("lang-scroll-y");
