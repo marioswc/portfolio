@@ -98,7 +98,7 @@ const cycles = Array.from({ length: repeatCount }, (_, cycleIndex) => cycleIndex
     display: flex;
     width: max-content;
     will-change: transform;
-    animation: marquee-scroll var(--marquee-duration, 32s) linear infinite;
+    animation: marquee-scroll var(--marquee-duration, 32s) linear var(--marquee-delay, 0s) infinite;
   }
 
   .marquee-group {
