@@ -1,11 +1,12 @@
 ---
 import { Image } from "astro:assets";
-import avatar from "@/assets/images/mariospp.jpg";
+import aboutPortrait from "@/assets/images/about-portrait.webp";
 
 interface Props {
   id?: string;
   title?: string;
   bio?: string;
+  portraitAlt?: string;
   educationLabel?: string;
   degree?: string;
   school?: string;
@@ -17,6 +18,7 @@ const {
   id = "about",
   title = "About",
   bio = "I build reliable web and mobile apps from UI to database. Looking for my first role to ship real features and grow with a strong team.",
+  portraitAlt = "Childhood photo of Mario Mendoza",
   educationLabel = "Education",
   degree = "Computer Systems Engineering",
   school = "Instituto Tecnológico de Mérida · 2022–2026",
@@ -28,16 +30,15 @@ const {
 <section id={id} aria-labelledby="about-heading" class="relative scroll-mt-20">
   <div
     class="pointer-events-none absolute -top-6 right-1 h-14 w-14 rotate-10 overflow-hidden rounded-xl border border-border bg-bg-header p-0.5 shadow-xs sm:-top-7 sm:right-1.5 sm:h-15 sm:w-15"
-    aria-hidden="true"
   >
     <Image
-      src={avatar}
-      alt=""
+      src={aboutPortrait}
+      alt={portraitAlt}
       width={60}
       height={60}
       widths={[60, 120, 180]}
       sizes="(min-width: 640px) 60px, 56px"
-      quality={72}
+      quality={82}
       fit="cover"
       loading="lazy"
       decoding="async"

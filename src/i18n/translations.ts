@@ -108,6 +108,7 @@ export const translations = {
     about: {
       title: "About",
       bio: "I build reliable web and mobile apps from UI to database. Looking for my first role to ship real features and grow with a strong team.",
+      portraitAlt: "Childhood photo of Mario Mendoza",
       educationLabel: "Education",
       degree: "Computer Systems Engineering",
       school: "Instituto Tecnológico de Mérida · 2022–2026",
@@ -219,6 +220,7 @@ export const translations = {
     about: {
       title: "Sobre mí",
       bio: "Creo apps web y móviles sólidas, de la UI a la base de datos. Busco mi primera oportunidad para aportar y crecer en equipo.",
+      portraitAlt: "Foto de infancia de Mario Mendoza",
       educationLabel: "Educación",
       degree: "Ing. en Sistemas Computacionales",
       school: "Instituto Tecnológico de Mérida · 2022–2026",
