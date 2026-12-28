@@ -20,47 +20,51 @@ const {
   aria-label={darkLabel}
   title={darkLabel}
   class:list={[
-    "relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-muted transition duration-200 ease-linear hover:bg-bg-header hover:text-text active:scale-[0.96] md:h-8 md:w-8",
+    "relative inline-flex h-9 w-9 cursor-pointer items-center justify-center overflow-hidden rounded-md text-muted transition duration-200 ease-linear hover:bg-bg-header hover:text-text active:scale-[0.96] md:h-8 md:w-8",
     className,
   ]}
 >
-  <!-- Sun icon (visible in light mode) -->
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.85"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    class="h-[18px] w-[18px] rotate-0 scale-100 opacity-100 transition-[transform,opacity] duration-200 ease-linear dark:-rotate-90 dark:scale-75 dark:opacity-0 motion-reduce:transition-none"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2" />
-    <path d="M12 20v2" />
-    <path d="m4.93 4.93 1.41 1.41" />
-    <path d="m17.66 17.66 1.41 1.41" />
-    <path d="M2 12h2" />
-    <path d="M20 12h2" />
-    <path d="m6.34 17.66-1.41 1.41" />
-    <path d="m19.07 4.93-1.41 1.41" />
-  </svg>
+  <span data-theme-icon-wrap class="relative flex h-6 w-6 items-center justify-center">
+    <!-- Sun icon (visible in light mode) -->
+    <svg
+      data-icon-sun
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.85"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="h-[18px] w-[18px] opacity-100 dark:opacity-0"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </svg>
 
-  <!-- Moon icon (visible in dark mode) -->
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.85"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    class="pointer-events-none absolute h-[18px] w-[18px] rotate-90 scale-75 opacity-0 transition-[transform,opacity] duration-200 ease-linear dark:rotate-0 dark:scale-100 dark:opacity-100 motion-reduce:transition-none"
-    aria-hidden="true"
-  >
-    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-  </svg>
+    <!-- Moon icon (visible in dark mode) -->
+    <svg
+      data-icon-moon
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.85"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="pointer-events-none absolute h-[18px] w-[18px] opacity-0 dark:opacity-100"
+      aria-hidden="true"
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  </span>
 </button>
 
 <script>
@@ -68,6 +72,7 @@ const {
   const toggles = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
   const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeTransition: ViewTransition | null = null;
 
   const setStoredTheme = (value: "light" | "dark") => {
     try {
@@ -92,7 +97,29 @@ const {
     }
   };
 
-  const toggleTheme = () => {
+  const animateIconsFallback = (nextIsDark: boolean) => {
+    if (reducedMotionQuery.matches) return;
+
+    toggles.forEach((btn) => {
+      const sun = btn.querySelector<SVGSVGElement>("[data-icon-sun]");
+      const moon = btn.querySelector<SVGSVGElement>("[data-icon-moon]");
+      if (!sun || !moon) return;
+
+      const outgoing = nextIsDark ? sun : moon;
+      const incoming = nextIsDark ? moon : sun;
+
+      outgoing.classList.remove("animate-swap-out-down", "animate-swap-in-top");
+      incoming.classList.remove("animate-swap-out-down", "animate-swap-in-top");
+      void outgoing.getBoundingClientRect();
+
+      outgoing.classList.add("animate-swap-out-down");
+      incoming.classList.add("animate-swap-in-top");
+      outgoing.addEventListener("animationend", () => outgoing.classList.remove("animate-swap-out-down"), { once: true });
+      incoming.addEventListener("animationend", () => incoming.classList.remove("animate-swap-in-top"), { once: true });
+    });
+  };
+
+  const toggleTheme = (btn: HTMLButtonElement) => {
     const nextIsDark = !root.classList.contains("dark");
     const update = () => {
       root.classList.toggle("dark", nextIsDark);
@@ -101,16 +128,27 @@ const {
     };
 
     if (typeof document.startViewTransition === "function" && !reducedMotionQuery.matches) {
-      document.startViewTransition(update);
+      const iconWrap = btn.querySelector<HTMLElement>("[data-theme-icon-wrap]");
+      if (iconWrap) iconWrap.style.viewTransitionName = "theme-icon";
+
+      const transition = document.startViewTransition(update);
+      activeTransition = transition;
+      transition.finished.finally(() => {
+        if (activeTransition === transition) {
+          activeTransition = null;
+          if (iconWrap) iconWrap.style.viewTransitionName = "";
+        }
+      });
     } else {
       update();
+      animateIconsFallback(nextIsDark);
     }
   };
 
   syncThemeUi(root.classList.contains("dark"));
 
   toggles.forEach((btn) => {
-    btn.addEventListener("click", toggleTheme);
+    btn.addEventListener("click", () => toggleTheme(btn));
   });
 
   window.addEventListener("themechange", (e) => {
