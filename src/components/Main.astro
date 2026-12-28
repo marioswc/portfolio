@@ -38,7 +38,15 @@ const experience = getExperience(locale);
   <ProjectsSection title={t.projects.title} locale={locale} projects={projects} />
 
   <div class="mt-6 grid grid-cols-1 gap-10 border-t border-border py-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 lg:py-14">
-    <AboutSection title={t.about.title} bio={t.about.bio} />
+    <AboutSection
+      title={t.about.title}
+      bio={t.about.bio}
+      educationLabel={t.about.educationLabel}
+      degree={t.about.degree}
+      school={t.about.school}
+      languagesLabel={t.about.languagesLabel}
+      languages={t.about.languages}
+    />
     <ExperienceSection title={t.experience.title} items={experience} />
     <div class="sm:col-span-2 lg:col-span-1">
       <ContactSection

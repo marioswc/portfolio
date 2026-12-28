@@ -107,7 +107,12 @@ export const translations = {
     },
     about: {
       title: "About",
-      bio: "Computer Systems Engineering graduate from Instituto Tecnológico de Mérida. Currently looking for my first role to ship real features and grow with a strong team.",
+      bio: "I build reliable web and mobile apps from UI to database. Looking for my first role to ship real features and grow with a strong team.",
+      educationLabel: "Education",
+      degree: "Computer Systems Engineering",
+      school: "Instituto Tecnológico de Mérida · 2022–2026",
+      languagesLabel: "Languages",
+      languages: "Spanish (Native) · English (B1)",
     },
     experience: {
       title: "Journey",
@@ -213,7 +218,12 @@ export const translations = {
     },
     about: {
       title: "Sobre mí",
-      bio: "Egresado de Ingeniería en Sistemas Computacionales por el Instituto Tecnológico de Mérida. Busco mi primera oportunidad para aportar con funcionalidades reales y crecer junto a un gran equipo.",
+      bio: "Creo apps web y móviles sólidas, de la UI a la base de datos. Busco mi primera oportunidad para aportar y crecer en equipo.",
+      educationLabel: "Educación",
+      degree: "Ing. en Sistemas Computacionales",
+      school: "Instituto Tecnológico de Mérida · 2022–2026",
+      languagesLabel: "Idiomas",
+      languages: "Español (Nativo) · Inglés (B1)",
     },
     experience: {
       title: "Trayectoria",
