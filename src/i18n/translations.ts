@@ -69,8 +69,12 @@ export const translations = {
     hero: {
       greeting: "Hey, I'm Mario.",
       headline: "Building better software.",
-      description:
-        "Full-stack developer based in Mexico City, focused on clean interfaces and scalable backend systems.",
+      description: {
+        role: "Full-stack developer",
+        focus: "focused on clean interfaces and scalable backend systems.",
+        locationPrefix: "Based in",
+        location: "Mexico City",
+      },
       statusText: "Available for work",
       primaryCta: { label: "View Projects", href: "#projects" },
       secondaryCta: { label: "Get in Touch", href: "#contact" },
@@ -128,7 +132,8 @@ export const translations = {
       rights: "All rights reserved.",
     },
     linksPage: {
-      subtitle: "Software Developer · Mexico City, MX",
+      role: "Software Developer",
+      location: "Mexico City",
       socialNavAria: "Social profiles",
       mainNavAria: "Main links",
       newTabSuffix: "(opens in a new tab)",
@@ -170,8 +175,12 @@ export const translations = {
     hero: {
       greeting: "Hey, soy Mario.",
       headline: "Creando mejor software.",
-      description:
-        "Desarrollador full-stack en Ciudad de México, enfocado en interfaces limpias y sistemas backend escalables.",
+      description: {
+        role: "Desarrollador full-stack",
+        focus: "enfocado en interfaces limpias y sistemas backend escalables.",
+        locationPrefix: "Ubicado en",
+        location: "Ciudad de México",
+      },
       statusText: "Disponible para trabajar",
       primaryCta: { label: "Ver Proyectos", href: "#projects" },
       secondaryCta: { label: "Contáctame", href: "#contact" },
@@ -229,7 +238,8 @@ export const translations = {
       rights: "Todos los derechos reservados.",
     },
     linksPage: {
-      subtitle: "Desarrollador de Software · Ciudad de México, MX",
+      role: "Desarrollador de Software",
+      location: "Ciudad de México",
       socialNavAria: "Perfiles sociales",
       mainNavAria: "Enlaces principales",
       newTabSuffix: "(se abre en una nueva pestaña)",
