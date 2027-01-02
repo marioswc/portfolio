@@ -5,7 +5,7 @@
     "stack": ["React", "Express", "PostgreSQL"],
     "description": "Full-stack sports nutrition storefront with server-side filtering, persistent cart with stock limits, Zod-validated REST API, and 46 automated CI tests.",
     "href": "https://github.com/marioswc/nutrishop",
-    "demo": "https://frontend-three-inky-79.vercel.app/",
+    "demo": "https://nutrishops.vercel.app/",
     "image": "nutrishop-preview-1.webp",
     "detailImage": "nutrishop-preview-2.webp",
     "caseStudy": {

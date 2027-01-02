@@ -13,7 +13,7 @@
 
 ## Projects
 
-- [NutriShop (Demo)](https://frontend-three-inky-79.vercel.app/): Live frontend deployment of NutriShop, a full-stack sports nutrition storefront with server-side filtering, persistent cart with stock limits, and WCAG 2.1 AAA UI.
+- [NutriShop (Demo)](https://nutrishops.vercel.app/): Live frontend deployment of NutriShop, a full-stack sports nutrition storefront with server-side filtering, persistent cart with stock limits, and WCAG 2.1 AAA UI.
 - [NutriShop (GitHub)](https://github.com/marioswc/nutrishop): Source code for NutriShop (`React 19`, `Tailwind CSS v4`, `Express 5`, `PostgreSQL`, `Zod`), featuring a 13-endpoint layered REST API, 46 automated tests, and GitHub Actions CI.
 - [Plate (GitHub)](https://github.com/marioswc/plate): Multiplatform workout-tracking mobile app inspired by Hevy, built with `React Native`, `Supabase`, and a public exercise API.
 - [DailyQuo (Demo)](https://dailyquo.vercel.app/): Responsive web application built with `React`, `JavaScript`, and `Tailwind CSS` delivering a daily inspirational quote with `localStorage` caching, custom hooks, and clipboard copy.
